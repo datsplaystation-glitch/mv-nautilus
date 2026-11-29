@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MV Nautilus</title>
+<meta name="description" content="MV Nautilus, ferry Ro-Ro Ketapang–Gilimanuk untuk 249 penumpang dan kendaraan. Jelajahi kapal 3D, gambar teknik, dan data desain Kelompok 7 TMK 2026 Teknik Perkapalan UI.">
+<meta property="og:title" content="MV Nautilus · Ferry Ro-Ro Ketapang–Gilimanuk">
+<meta property="og:description" content="Jelajahi kapal 3D, gambar teknik, dan data desain MV Nautilus.">
+<meta property="og:image" content="https://fauzanzub2805.github.io/mv-nautilus/thumb.jpg">
+<meta property="og:url" content="https://fauzanzub2805.github.io/mv-nautilus/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0A1B33">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  /* Satu dunia visual pameran: navy laut malam, teks putih, aksen emas. Kolom tunggal di HP, melebar di laptop. */
+  --navy:#0A1B33; --navy-2:#0F2645; --navy-3:#163462; --line:#2A4870;
+  --ink:#FFFFFF; --mute:#BCC8DB; --gold:#F7BC42; --ok:#7BD8A8; --na:#9FB0C8;
+  --font:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--gold)}
+h1,h2,h3{text-wrap:balance;margin:0}
+p{margin:0}
+button{font-family:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.wrap{max-width:780px;margin:0 auto;padding:0 18px}
+.wide{max-width:1100px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px}
+.top img{height:38px;width:auto}
+.top span{font-size:11.5px;font-weight:600;letter-spacing:.12em;color:var(--gold);text-align:right}
+/* pembuka */
+.hero-img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.hero-txt{padding:22px 18px 0}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--gold)}
+h1{font-size:clamp(42px,12.5vw,84px);font-weight:800;letter-spacing:.03em;line-height:1;margin-top:8px}
+.claim{font-size:clamp(19px,5vw,24px);font-weight:600;line-height:1.3;margin-top:12px;max-width:28ch}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.stat b{display:block;font-size:32px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat b i{font-style:normal;font-size:15px;font-weight:600;color:var(--gold);margin-left:5px}
+.stat span{font-size:13px;color:var(--mute)}
+.ctas{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:22px}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;background:var(--gold);color:#0A1B33;font-weight:700;font-size:17px;border-radius:10px;text-decoration:none;border:0;cursor:pointer}
+.cta svg{width:20px;height:20px}
+.link2{display:inline-flex;align-items:center;gap:8px;min-height:48px;color:var(--ink);font-weight:600;text-decoration:none}
+.link2 svg{width:22px;height:22px;color:var(--gold)}
+.trust{margin-top:26px;padding:16px;border:1.5px solid var(--line);border-radius:14px;background:var(--navy-2)}
+.trust p{font-size:13px;color:var(--mute)}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.badges span{font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--navy-3)}
+.trust .score{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14px}
+.trust .score b{font-size:26px;font-weight:800;color:var(--ok);font-variant-numeric:tabular-nums}
+/* navigasi lekat */
+nav.chips{position:sticky;top:0;z-index:30;display:flex;gap:8px;overflow-x:auto;padding:10px 18px;margin-top:26px;background:rgba(10,27,51,.94);border-bottom:1px solid var(--line);scrollbar-width:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+nav.chips::-webkit-scrollbar{display:none}
+nav.chips a{flex:none;min-height:44px;display:inline-flex;align-items:center;padding:0 15px;border:1.5px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap}
+nav.chips a[aria-current="true"]{background:var(--gold);border-color:var(--gold);color:#0A1B33;font-weight:700}
+section{padding:52px 0 0;scroll-margin-top:66px}
+section.band{background:var(--navy-2);padding-bottom:44px;margin-top:52px}
+h2{font-size:27px;font-weight:700;line-height:1.2;margin-top:6px}
+.lead{color:var(--mute);margin-top:8px;max-width:60ch}
+.fig{margin-top:18px;border-radius:14px;overflow:hidden;background:var(--navy-2)}
+.band .fig{background:var(--navy)}
+/* keunggulan */
+.why{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:20px}
+.why article{border-radius:14px;overflow:hidden;background:var(--navy);border:1.5px solid var(--line);display:flex;flex-direction:column}
+.why img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.why div{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.why h3{font-size:19px;font-weight:700}
+.why p{color:#DCE4F0;font-size:15px}
+.why a{margin-top:auto;padding-top:6px;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+/* rincian */
+details{margin-top:14px;border:1.5px solid var(--line);border-radius:12px;background:var(--navy-2)}
+.band details{background:var(--navy)}
+summary{min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 16px;cursor:pointer;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';font-size:24px;font-weight:500;color:var(--gold);line-height:1}
+details[open] summary::after{content:'–'}
+.det{padding:2px 16px 16px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:9px 0;border-top:1px solid var(--line);vertical-align:top}
+td:last-child{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:12px}
+tr:first-child td{border-top:0}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 12px;margin-top:18px}
+.kv div b{display:block;font-size:22px;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums}
+.kv div span{font-size:12.5px;color:var(--mute)}
+.sub{font-size:13px;font-weight:600;letter-spacing:.1em;color:var(--gold);margin-top:26px}
+ul.pts{margin:10px 0 0;padding-left:20px;color:#E2E9F4}
+ul.pts li{margin:4px 0}
+/* 3D */
+.v3{position:relative;aspect-ratio:4/3;background:radial-gradient(120% 90% at 50% 20%,#1B3A6B 0%,#0E2342 55%,#081629 100%);overflow:hidden}
+.v3 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.v3 .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.v3 .cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:18px;background:linear-gradient(180deg,rgba(10,27,51,0) 35%,rgba(10,27,51,.9) 100%)}
+.v3 .cover p{font-size:13px;color:var(--mute);margin-top:8px;text-align:center}
+.prog{position:absolute;left:0;top:0;height:4px;width:0;background:var(--gold);transition:width .2s;z-index:3}
+.hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(10,27,51,.82);font-size:13px;font-weight:500;white-space:nowrap;pointer-events:none;z-index:2}
+.hint svg{width:20px;height:20px;color:var(--gold)}
+.vtools{position:absolute;top:10px;right:10px;display:flex;gap:6px;z-index:2}
+.vtools button{min-width:44px;min-height:44px;display:grid;place-items:center;border-radius:10px;border:0;background:rgba(10,27,51,.82);color:#fff;cursor:pointer}
+.vtools svg{width:22px;height:22px}
+.pin{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border:0;background:transparent;color:#0A1B33;font:700 14px var(--font);cursor:pointer;display:none;padding:0;place-items:center;z-index:1}
+.pin span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--gold);border:2px solid #0A1B33}
+.pin[aria-pressed="true"] span{background:#fff;width:34px;height:34px;font-size:16px}
+.dl{position:absolute;transform:translate(-50%,-50%);font-size:12.5px;font-weight:700;padding:3px 8px;border-radius:6px;background:rgba(10,27,51,.88);color:var(--gold);white-space:nowrap;pointer-events:none;display:none}
+.panel{padding:14px 16px 16px}
+.rng label{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:500;margin-top:6px}
+.rng label span:last-child{color:var(--mute);font-weight:400}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--gold);background:transparent}
+.toggles{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.toggles button{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-size:14px;font-weight:500;cursor:pointer}
+.toggles button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#0A1B33;font-weight:700}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.pick button{min-height:48px;display:flex;align-items:center;gap:10px;text-align:left;padding:6px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--navy-2);color:var(--ink);font:500 14px/1.25 var(--font);cursor:pointer}
+.band .pick button{background:var(--navy)}
+.pick button b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#0A1B33;display:grid;place-items:center;font-size:13px}
+.pick button[aria-pressed="true"]{border-color:var(--gold);background:var(--navy-3)}
+.card{margin-top:12px;padding:16px;border-radius:12px;background:var(--navy-3)}
+.card h3{font-size:18px;font-weight:700}
+.card p{color:#E2E9F4;margin-top:6px}
+.fs{position:fixed;inset:0;z-index:60;margin:0;border-radius:0;overflow:auto;background:var(--navy)}
+.fs .v3{aspect-ratio:auto;height:64vh}
+/* potongan geladak */
+.cut{position:relative}
+.cut .pin{display:grid}
+/* galeri */
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 18px 4px;margin-top:18px;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal figure{flex:none;width:min(84%,560px);margin:0;scroll-snap-align:center;min-width:0}
+.gal img{border-radius:12px;aspect-ratio:16/9;object-fit:cover;width:100%}
+.gal figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.galnav{display:flex;gap:8px;justify-content:flex-end;padding:10px 18px 0}
+.galnav button{min-width:48px;min-height:48px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center}
+.galnav svg{width:22px;height:22px}
+/* pembanding GA */
+.cmp{position:relative;aspect-ratio:16/9}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .line{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:var(--gold)}
+.cmp .tag{position:absolute;top:10px;font-size:12px;font-weight:600;padding:4px 9px;border-radius:6px;background:rgba(10,27,51,.8)}
+.zoom{overflow:auto;max-height:70vh;border-radius:10px;background:#fff;margin-top:10px}
+.zoom img{width:100%;max-width:none}
+.zoom.big img{width:260%}
+.btn2{min-height:48px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:600 14px var(--font);cursor:pointer;margin-top:10px}
+/* sarat */
+.sarat{position:relative}
+.sarat .wl{position:absolute;left:18%;right:8%;top:57.9%;height:2px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+.sarat .dim{position:absolute;left:45.6%;width:3px;background:var(--gold);box-shadow:0 0 0 1px rgba(0,0,0,.45)}
+.sarat .dim.fb{top:52%;height:5.9%}
+.sarat .dim.dr{top:57.9%;height:16.3%;background:repeating-linear-gradient(180deg,var(--gold) 0 6px,transparent 6px 10px);box-shadow:none}
+.sarat .lb{position:absolute;left:47%;font-size:clamp(11px,3.1vw,16px);font-weight:700;padding:3px 8px;border-radius:6px;background:rgba(10,27,51,.82);white-space:nowrap}
+.sarat .lb.a{top:36%} .sarat .lb.b{top:63%;color:var(--gold)}
+/* keselamatan */
+.cap{margin-top:16px}
+.cap .row{display:flex;justify-content:space-between;font-size:14px;margin-top:10px}
+.cap .trk{height:16px;border-radius:8px;background:var(--navy-3);overflow:hidden;display:flex;margin-top:5px}
+.cap .trk i{display:block;height:100%}
+/* regulasi */
+.reg-sum{display:flex;align-items:baseline;gap:10px;margin-top:16px}
+.reg-sum b{font-size:52px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;color:var(--ok)}
+.grp{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.grp div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:14px}
+.grp div em{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums}
+.grp div i{grid-column:1/-1;height:8px;border-radius:4px;background:var(--na);overflow:hidden;display:block}
+.grp div i u{display:block;height:100%;background:var(--ok)}
+.filter{display:flex;flex-direction:column;gap:10px}
+.filter input[type=search]{width:100%;min-height:48px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--navy);color:var(--ink);font:400 16px var(--font)}
+.fchips{display:flex;flex-wrap:wrap;gap:8px}
+.fchips button{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:500 13px var(--font);cursor:pointer}
+.fchips button[aria-pressed="true"]{background:var(--gold);color:#0A1B33;border-color:var(--gold);font-weight:700}
+.item{padding:14px 0;border-top:1px solid var(--line)}
+.item .h{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--mute)}
+.item .st{flex:none;font-weight:700;padding:2px 9px;border-radius:999px;border:1.5px solid var(--ok);color:var(--ok)}
+.item .st.na{border-color:var(--na);color:var(--na)}
+.item .q{margin-top:6px;font-size:14px;color:var(--mute)}
+.item .v{margin-top:4px;font-size:15px;font-weight:500}
+.count{font-size:13px;color:var(--mute);margin-top:10px}
+video{width:100%;display:block;background:#000;aspect-ratio:16/9}
+.team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;margin-top:14px}
+footer{padding:44px 18px 64px;text-align:center;color:var(--mute);font-size:13px}
+footer img{height:54px;width:auto;margin:0 auto 14px}
+.float{position:fixed;right:16px;bottom:16px;z-index:40;box-shadow:0 6px 24px rgba(0,0,0,.45);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s}
+.float.on{opacity:1;transform:none;pointer-events:auto}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:50;padding:10px 16px;border-radius:10px;background:#fff;color:#0A1B33;font-weight:600;font-size:14px;display:none}
+@media (min-width:760px){
+  .hero{position:relative;max-width:1100px;margin:0 auto}
+  .hero-txt{max-width:780px;margin:0 auto}
+  .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .why{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .v3{aspect-ratio:16/9} .pick{grid-template-columns:repeat(3,minmax(0,1fr))} h2{font-size:32px}
+  .team{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .gal{padding:0 max(18px,calc((100vw - 1100px)/2))}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.float,.prog{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top wide">
+  <img src="img/logo.png" alt="Universitas Indonesia, Departemen Teknik Mesin" width="900" height="341">
+  <span>TUGAS MERANCANG KAPAL 2026</span>
+</header>
+
+<div class="hero">
+  <img class="hero-img" src="img/hero.jpg" alt="MV Nautilus berlayar di Selat Bali" width="1280" height="720" fetchpriority="high">
+  <div class="hero-txt">
+    <p class="eyebrow">FERRY RO-RO · KETAPANG – GILIMANUK</p>
+    <h1>MV NAUTILUS</h1>
+    <p class="claim">Kapal penyeberangan Selat Bali untuk 249 penumpang dan kendaraan.</p>
+    <div class="stats">
+      <div class="stat"><b>63,31<i>m</i></b><span>Panjang kapal (LOA)</span></div>
+      <div class="stat"><b>249<i>orang</i></b><span>Kapasitas penumpang</span></div>
+      <div class="stat"><b>13,5<i>knot</i></b><span>Kecepatan dinas</span></div>
+      <div class="stat"><b>780<i>GT</i></b><span>Tonase kotor</span></div>
+    </div>
+    <div class="ctas">
+      <a class="cta" href="#model-3d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg>Jelajahi kapal 3D</a>
+      <a class="link2" href="#video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z" fill="currentColor"/></svg>Tonton video 1:53</a>
+    </div>
+    <div class="trust">
+      <p>Dirancang mengacu pada aturan internasional dan klasifikasi</p>
+      <div class="badges"><span>SOLAS 1974</span><span>IS Code 2008</span><span>ICLL 1966</span><span>MARPOL 73/78</span><span>COLREG 1972</span><span>Rules BKI</span></div>
+      <p class="score"><b id="trustok">43</b><span>dari 47 butir regulasi memenuhi, <span id="trustna">4</span> tidak berlaku untuk kapal ini</span></p>
+    </div>
+  </div>
+</div>
+
+<nav class="chips" id="chips" aria-label="Bagian halaman">
+  <a href="#keunggulan">Keunggulan</a><a href="#model-3d">Kapal 3D</a><a href="#galeri">Galeri</a><a href="#geladak">Geladak</a><a href="#gambar">Gambar teknik</a><a href="#ramp">Ramp door</a><a href="#spesifikasi">Spesifikasi</a><a href="#selamat">Keselamatan</a><a href="#sarat">Stabilitas</a><a href="#regulasi">Regulasi</a><a href="#video">Video</a><a href="#tim">Tim</a>
+</nav>
+
+<main>
+
+<section id="keunggulan"><div class="wrap wide">
+  <p class="eyebrow">KEUNGGULAN</p>
+  <h2>Tiga alasan MV Nautilus layak berlayar</h2>
+  <div class="why">
+    <article><img src="img/mobil-naik.jpg" alt="Mobil naik ke kapal lewat ramp buritan" loading="lazy" width="1280" height="720"><div>
+      <h3>Dua ramp door</h3>
+      <p>Ramp di haluan dan buritan. Ramp buritan 5,0 × 6,3 m untuk beban kendaraan 20 t.</p>
+      <a href="#ramp">Lihat cara kerja ramp</a></div></article>
+    <article><img src="img/sekoci.jpg" alt="Sekoci penolong di geladak kapal" loading="lazy" width="1280" height="720"><div>
+      <h3>Aman sesuai SOLAS</h3>
+      <p>Sekoci dan rakit penolong untuk 390 orang, lebih dari 284 orang di kapal.</p>
+      <a href="#selamat">Lihat alat keselamatan</a></div></article>
+    <article><img src="img/potongan.jpg" alt="Potongan kapal: geladak penumpang di atas geladak kendaraan" loading="lazy" width="1600" height="630"><div>
+      <h3>Stabil dan nyaman</h3>
+      <p>GM 2,00 m, jauh di atas batas 0,15 m. Penumpang duduk terpisah dari geladak kendaraan.</p>
+      <a href="#sarat">Lihat data stabilitas</a></div></article>
+  </div>
+</div></section>
+
+<section id="model-3d" class="band">
+  <div class="wrap"><p class="eyebrow">INTERAKTIF</p><h2>Jelajahi kapal 3D</h2>
+  <p class="lead">Buka ramp, potong lambung untuk melihat ke dalam, dan ketuk nomor untuk mengenal tiap bagian kapal.</p></div>
+  <div class="fig wide" id="v3box">
+    <div class="v3" id="v3">
+      <div class="prog" id="v3prog"></div>
+      <img class="poster" id="v3poster" src="img/berlayar.jpg" alt="MV Nautilus tampak dari buritan" loading="lazy" width="1280" height="720">
+      <canvas id="v3c" aria-label="Model 3D MV Nautilus yang bisa diputar" hidden></canvas>
+      <div class="cover" id="v3cover">
+        <button class="cta" id="v3go" type="button">Muat model 3D</button>
+        <p id="v3note">Ukuran unduhan sekitar 3,8 MB</p>
+      </div>
+      <div class="hint" id="v3hint" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 11V5a2 2 0 0 1 4 0v5m0-1a2 2 0 0 1 4 0v2m0-1a2 2 0 0 1 4 0v4a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3.4L4.6 13.5a1.8 1.8 0 0 1 3-2L9 13"/></svg>Geser untuk memutar, cubit untuk memperbesar</div>
+      <div class="vtools" id="v3tools" hidden>
+        <button type="button" id="v3reset" aria-label="Kembali ke tampilan awal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+        <button type="button" id="v3fs" aria-label="Layar penuh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="rng"><label for="rb"><span>Ramp buritan</span><span id="rbv">tertutup</span></label><input type="range" id="rb" min="0" max="100" value="0" disabled></div>
+      <div class="rng"><label for="rh"><span>Ramp haluan</span><span id="rhv">tertutup</span></label><input type="range" id="rh" min="0" max="100" value="0" disabled></div>
+      <div class="rng"><label for="v3cut"><span>Potong lambung</span><span id="v3cutv">utuh</span></label><input type="range" id="v3cut" min="0" max="100" value="0" disabled></div>
+      <div class="toggles" id="v3tg">
+        <button type="button" data-t="laut" aria-pressed="true" disabled>Laut</button>
+        <button type="button" data-t="ukuran" aria-pressed="false" disabled>Garis ukuran</button>
+        <button type="button" data-t="putar" aria-pressed="true" disabled>Putar otomatis</button>
+      </div>
+      <div class="pick" id="v3pick"></div>
+      <div class="card" id="v3card" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section id="galeri">
+  <div class="wrap"><p class="eyebrow">GALERI</p><h2>Satu hari MV Nautilus</h2></div>
+  <div class="gal wide" id="gal" tabindex="0" aria-label="Galeri gambar MV Nautilus">
+    <figure><img src="img/dermaga.jpg" alt="MV Nautilus sandar buritan di dermaga" loading="lazy" width="1280" height="720"><figcaption>Sandar buritan di Pelabuhan Ketapang</figcaption></figure>
+    <figure><img src="img/mobil-naik.jpg" alt="Mobil naik lewat ramp buritan" loading="lazy" width="1280" height="720"><figcaption>Kendaraan naik lewat ramp buritan</figcaption></figure>
+    <figure><img src="img/geladak.jpg" alt="Mobil terparkir di geladak kendaraan" loading="lazy" width="1280" height="720"><figcaption>Geladak kendaraan dengan tinggi bebas 3 m</figcaption></figure>
+    <figure><img src="img/berlayar.jpg" alt="MV Nautilus berlayar dilihat dari buritan" loading="lazy" width="1280" height="720"><figcaption>Menyeberang Selat Bali pada 13,5 knot</figcaption></figure>
+    <figure><img src="img/haluan.jpg" alt="Haluan MV Nautilus" loading="lazy" width="1280" height="720"><figcaption>Tampak haluan</figcaption></figure>
+    <figure><img src="img/senja.jpg" alt="MV Nautilus saat senja dengan lampu navigasi menyala" loading="lazy" width="1280" height="720"><figcaption>Lampu navigasi menyala saat senja</figcaption></figure>
+  </div>
+  <div class="galnav wide">
+    <button type="button" id="galp" aria-label="Gambar sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+    <button type="button" id="galn" aria-label="Gambar berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+  </div>
+</section>
+
+<section id="geladak" class="band">
+  <div class="wrap"><p class="eyebrow">SUSUNAN GELADAK</p><h2>Penumpang di atas, kendaraan di bawah</h2>
+  <p class="lead">Potongan memanjang kapal. Ketuk nomor di gambar atau di daftar.</p></div>
+  <div class="fig wide">
+    <div class="cut" id="cut"><img src="img/potongan.jpg" alt="Potongan memanjang MV Nautilus: anjungan, geladak penumpang, geladak kendaraan, ruang mesin" loading="lazy" width="1600" height="630"></div>
+    <div class="panel"><div class="pick" id="cutpick"></div><div class="card" id="cutcard" aria-live="polite"></div></div>
+  </div>
+</section>
+
+<section id="gambar">
+  <div class="wrap"><p class="eyebrow">DARI GAMBAR KE KAPAL</p><h2>Gambar teknik menjadi model 3D</h2>
+  <p class="lead">Geser untuk membandingkan gambar Rencana Umum dengan model 3D pada posisi yang sama.</p></div>
+  <div class="fig wide">
+    <div class="cmp" id="cmp">
+      <img src="img/ga3d.jpg" alt="Model 3D MV Nautilus tampak samping" loading="lazy" width="1600" height="900">
+      <img id="cmptop" src="img/ga-biru.jpg" alt="Gambar Rencana Umum MV Nautilus tampak samping" loading="lazy" width="1600" height="900">
+      <span class="tag" style="left:10px">Gambar teknik</span><span class="tag" style="right:10px">Model 3D</span>
+      <div class="line" id="cmpline"></div>
+    </div>
+    <div class="panel rng"><label for="cmpr"><span>Geser pembanding</span><span></span></label><input type="range" id="cmpr" min="0" max="100" value="50"></div>
+  </div>
+  <div class="wrap">
+    <details><summary>Rencana Umum (General Arrangement)</summary><div class="det"><div class="zoom"><img data-src="img/ga.jpg" alt="Gambar Rencana Umum MV Nautilus" width="2400" height="1697"></div><button class="btn2" type="button" data-zoom>Perbesar gambar</button></div></details>
+    <details><summary>Rencana Garis (Lines Plan)</summary><div class="det"><div class="zoom"><img data-src="img/linesplan.jpg" alt="Gambar Rencana Garis MV Nautilus" width="2400" height="1697"></div><button class="btn2" type="button" data-zoom>Perbesar gambar</button></div></details>
+    <details><summary>Penampang tengah kapal (Midship Section)</summary><div class="det"><div class="zoom"><img data-src="img/midship.jpg" alt="Gambar penampang tengah kapal MV Nautilus" width="2400" height="1697"></div><button class="btn2" type="button" data-zoom>Perbesar gambar</button></div></details>
+  </div>
+</section>
+
+<section id="ramp" class="band">
+  <div class="wrap"><p class="eyebrow">RAMP DOOR BURITAN</p><h2>Diturunkan dua wire rope</h2>
+  <p class="lead">Geser untuk menurunkan ramp sampai menapak di dermaga.</p></div>
+  <div class="fig wide">
+    <img id="rampimg" src="ramp/r00.jpg" alt="Ramp door buritan MV Nautilus" loading="lazy" width="800" height="450" style="width:100%">
+    <div class="panel rng"><label for="rampr"><span>Posisi ramp</span><span id="rampv">tertutup</span></label><input type="range" id="rampr" min="0" max="27" value="0"></div>
+  </div>
+  <div class="wrap">
+    <div class="kv">
+      <div><b>5,0 × 6,3 m</b><span>Panjang × lebar</span></div>
+      <div><b>20 t</b><span>Beban rencana kendaraan</span></div>
+      <div><b>5,74°</b><span>Kemiringan saat turun</span></div>
+    </div>
+    <details><summary>Struktur dan data perhitungan</summary><div class="det">
+      <img data-src="img/struktur.jpg" alt="Struktur ramp door ditampilkan terurai" width="1280" height="720" style="border-radius:10px">
+      <ul class="pts">
+        <li>Pelat geladak anti-slip di atas rangka</li>
+        <li>4 girder membujur, jarak 1,575 m</li>
+        <li>Penegar melintang dan balok tepi</li>
+        <li>2 engsel di sisi kapal, toe flap di ujung</li>
+        <li>2 wire rope, beban putus minimum 11,81 t</li>
+        <li>Ramp haluan dan buritan dengan pengunci hidrolik dan indikator di anjungan (SOLAS II-1 Reg. 17-1 dan 23)</li>
+      </ul>
+    </div></details>
+  </div>
+</section>
+
+<section id="spesifikasi"><div class="wrap">
+  <p class="eyebrow">SPESIFIKASI</p><h2>Ukuran utama dan permesinan</h2>
+  <div class="kv">
+    <div><b>60,78 m</b><span>Panjang antara garis tegak (LPP)</span></div>
+    <div><b>12,53 m</b><span>Lebar (B)</span></div>
+    <div><b>4,54 m</b><span>Tinggi geladak (H)</span></div>
+    <div><b>3,35 m</b><span>Sarat (T)</span></div>
+    <div><b>657 t</b><span>Bobot mati (DWT)</span></div>
+    <div><b>284</b><span>Orang di kapal</span></div>
+  </div>
+  <details><summary>Tabel ukuran lengkap</summary><div class="det"><table>
+    <tr><td>Panjang seluruh (LOA)</td><td>63,31 m</td></tr>
+    <tr><td>Panjang antara garis tegak (LPP)</td><td>60,78 m</td></tr>
+    <tr><td>Panjang garis air (LWL)</td><td>62,00 m</td></tr>
+    <tr><td>Lebar (B)</td><td>12,53 m</td></tr>
+    <tr><td>Tinggi geladak (H)</td><td>4,54 m</td></tr>
+    <tr><td>Sarat (T)</td><td>3,35 m</td></tr>
+    <tr><td>Koefisien blok (Cb)</td><td>0,602</td></tr>
+    <tr><td>Kecepatan dinas (Vs)</td><td>13,5 knot</td></tr>
+    <tr><td>Tonase kotor</td><td>780 GT</td></tr>
+    <tr><td>Bobot mati (DWT)</td><td>657 t</td></tr>
+    <tr><td>Displacement</td><td>1.615,56 t</td></tr>
+    <tr><td>Penumpang</td><td>249 orang</td></tr>
+    <tr><td>Awak</td><td>35 orang</td></tr>
+  </table></div></details>
+  <p class="sub">PERMESINAN</p>
+  <div class="kv">
+    <div><b>1.620 kW</b><span>Mesin induk Yanmar 6EY26W</span></div>
+    <div><b>Tier II</b><span>Emisi NOx (IMO)</span></div>
+    <div><b>12,2 detik</b><span>Waktu kemudi 35° ke 30° (batas 28 detik)</span></div>
+  </div>
+  <details><summary>Listrik darurat, bahan bakar, lingkungan</summary><div class="det"><table>
+    <tr><td>Generator darurat</td><td>99 kWe</td></tr>
+    <tr><td>Bahan bakar distilat, kadar sulfur</td><td>≤ 0,50%</td></tr>
+    <tr><td>Pemadam tetap ruang mesin (CO₂)</td><td>7 × 45 kg</td></tr>
+    <tr><td>Oily water separator</td><td>15 ppm</td></tr>
+    <tr><td>Pengolahan air balas (BWTS), air balas</td><td>125,2 m³</td></tr>
+  </table></div></details>
+</div></section>
+
+<section id="selamat" class="band">
+  <div class="wrap"><p class="eyebrow">KESELAMATAN</p><h2>Tempat penyelamatan untuk semua orang</h2>
+  <p class="lead">Kapasitas sekoci dan rakit penolong melebihi jumlah orang di kapal.</p></div>
+  <div class="fig wide"><img src="img/sekoci.jpg" alt="Sekoci dan rakit penolong di geladak MV Nautilus" loading="lazy" width="1280" height="720" style="width:100%"></div>
+  <div class="wrap">
+    <div class="cap">
+      <div class="row"><span>Orang di kapal</span><b>284</b></div>
+      <div class="trk"><i style="width:72.8%;background:#fff"></i></div>
+      <div class="row"><span>Kapasitas sekoci + rakit penolong</span><b>390</b></div>
+      <div class="trk"><i style="width:23.1%;background:#F2742B"></i><i style="width:76.9%;background:var(--gold)"></i></div>
+      <div class="row" style="color:var(--mute);font-size:13px"><span>Jingga: 2 sekoci × 45 orang</span><span>Emas: 12 rakit × 25 orang</span></div>
+    </div>
+    <details><summary>Rincian alat keselamatan</summary><div class="det"><table>
+      <tr><td>Sekoci penolong dengan davit</td><td>2 × 45 orang</td></tr>
+      <tr><td>Rakit penolong dengan davit peluncur</td><td>12 × 25 orang</td></tr>
+      <tr><td>Fast rescue boat dengan davit</td><td>1 unit, 6 m</td></tr>
+      <tr><td>Pelampung penolong (6 dengan lampu)</td><td>12</td></tr>
+      <tr><td>Baju penolong dewasa / anak / bayi</td><td>284 / 25 / 7</td></tr>
+      <tr><td>Muster station di boat deck</td><td>≥ 100 m²</td></tr>
+    </table></div></details>
+  </div>
+</section>
+
+<section id="sarat">
+  <div class="wrap"><p class="eyebrow">STABILITAS</p><h2>Sarat, lambung timbul, dan stabilitas</h2>
+  <p class="lead">Lambung timbul adalah jarak dari garis air ke geladak. Semua nilai di atas batas minimum aturan.</p></div>
+  <div class="fig wide">
+    <div class="sarat">
+      <img src="img/sarat.jpg" alt="Lambung MV Nautilus dengan marka garis muat di garis air" loading="lazy" width="1280" height="720" style="width:100%">
+      <div class="wl"></div><div class="dim fb"></div><div class="dim dr"></div>
+      <span class="lb a">Lambung timbul 1.184 mm</span><span class="lb b">Sarat 3,35 m</span>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="kv">
+      <div><b>1.184 mm</b><span>Lambung timbul (minimum 867 mm, ICLL)</span></div>
+      <div><b>2,00 m</b><span>Tinggi metasentra GM (minimum 0,15 m)</span></div>
+      <div><b>8,2°</b><span>Oleng saat berbelok (batas 10°)</span></div>
+    </div>
+    <details><summary>Hasil stabilitas lainnya</summary><div class="det"><table>
+      <tr><td>Luas kurva GZ 0–30°</td><td>0,515 m.rad</td></tr>
+      <tr><td>Luas kurva GZ 0–40°</td><td>0,781 m.rad</td></tr>
+      <tr><td>Luas kurva GZ 30–40°</td><td>0,310 m.rad</td></tr>
+      <tr><td>Oleng saat penumpang berkumpul di satu sisi</td><td>2,0°</td></tr>
+      <tr><td>Tinggi alas ganda (minimum 0,76 m)</td><td>0,92 m</td></tr>
+      <tr><td>Sekat tubrukan dari FP (batas 3,04–6,04 m)</td><td>3,65 m</td></tr>
+    </table></div></details>
+  </div>
+</section>
+
+<section id="regulasi" class="band"><div class="wrap">
+  <p class="eyebrow">REGULASI</p><h2>Diperiksa terhadap 47 butir aturan</h2>
+  <p class="lead">Aturan IMO dan klasifikasi BKI, dikelompokkan per bidang.</p>
+  <div class="reg-sum"><b id="regok">43</b><span>butir memenuhi, <span id="regna">4</span> butir tidak berlaku untuk ukuran atau jenis kapal ini</span></div>
+  <div class="grp" id="reggrp"></div>
+  <details id="regdet"><summary>Lihat semua butir</summary><div class="det">
+    <div class="filter">
+      <label for="regq" style="font-size:14px;font-weight:500">Cari aturan atau kata kunci</label>
+      <input type="search" id="regq" placeholder="Contoh: SOLAS, sekoci, kebakaran" autocomplete="off">
+      <div class="fchips" id="regf"></div>
+    </div>
+    <p class="count" id="regn"></p>
+    <div id="reglist"></div>
+  </div></details>
+</div></section>
+
+<section id="video">
+  <div class="wrap"><p class="eyebrow">VIDEO</p><h2>Animasi 3D MV Nautilus</h2>
+  <p class="lead">1 menit 53 detik, dengan suara.</p></div>
+  <div class="fig wide"><video controls preload="none" playsinline poster="img/profil.jpg"><source src="video/mv-nautilus.mp4" type="video/mp4">Perangkat ini tidak bisa memutar video.</video></div>
+</section>
+
+<section id="tim"><div class="wrap">
+  <p class="eyebrow">TIM PERANCANG</p><h2>Kelompok 7</h2>
+  <p class="lead">Tugas Merancang Kapal 2026 · Teknik Perkapalan · Universitas Indonesia</p>
+  <div class="team">
+    <p>Deedat Amirul Zahra</p><p>Ananda Wiraditya</p><p>Bagaskoro Rizqullah</p><p>Qarina Aulia</p><p>Aqila Khansa Rinaldi</p><p>Muhamad Alif Naufal</p>
+  </div>
+  <p class="eyebrow" style="margin-top:22px">DOSEN PEMBIMBING</p>
+  <p>Ir. Achmad Riadi, S.T., M.Eng., Ph.D., IPM</p>
+</div></section>
+
+</main>
+
+<footer>
+  <img src="img/logo.png" alt="" width="900" height="341" loading="lazy">
+  <p>MV Nautilus · Kelompok 7 · Tugas Merancang Kapal 2026</p>
+  <button class="btn2" type="button" id="copylink">Salin tautan halaman</button>
+</footer>
+
+<a class="cta float" id="float" href="#model-3d" aria-hidden="true" tabindex="-1">Jelajahi 3D</a>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function go(id){var t=$(id); if(t) t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});}
+document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var id=a.getAttribute('href').slice(1); if($(id)){e.preventDefault(); go(id);}});});
+function toast(t){var el=$('toast'); el.textContent=t; el.style.display='block'; clearTimeout(toast.k); toast.k=setTimeout(function(){el.style.display='none'},2200);}
+
+/* navigasi lekat: tandai bagian yang sedang dibaca, tombol mengambang */
+var chips=[].slice.call(document.querySelectorAll('#chips a'));
+if(window.IntersectionObserver){
+  var io=new IntersectionObserver(function(en){en.forEach(function(e){ if(!e.isIntersecting) return; chips.forEach(function(c){var on=c.getAttribute('href')==='#'+e.target.id; c.setAttribute('aria-current',on?'true':'false'); if(on&&c.scrollIntoView&&!reduce){var n=$('chips'); n.scrollTo({left:c.offsetLeft-18,behavior:'smooth'});}});});},{rootMargin:'-45% 0px -50% 0px'});
+  chips.forEach(function(c){var s=$(c.getAttribute('href').slice(1)); if(s) io.observe(s);});
+  var heroOut=false, v3In=false, fl=$('float');
+  function upd(){var on=heroOut&&!v3In&&!v3.ready; fl.classList.toggle('on',on); fl.setAttribute('aria-hidden',on?'false':'true'); fl.tabIndex=on?0:-1;}
+  new IntersectionObserver(function(en){heroOut=!en[0].isIntersecting; upd();}).observe(document.querySelector('.ctas'));
+  new IntersectionObserver(function(en){v3In=en[0].isIntersecting; upd();}).observe($('v3box'));
+}
+$('copylink').addEventListener('click',function(){var u=location.href.split('#')[0]; try{navigator.clipboard.writeText(u).then(function(){toast('Tautan disalin')},function(){toast(u)});}catch(e){toast(u);}});
+
+/* rincian: gambar dimuat saat dibuka */
+document.querySelectorAll('details').forEach(function(d){d.addEventListener('toggle',function(){if(d.open) d.querySelectorAll('img[data-src]').forEach(function(i){i.src=i.dataset.src; i.removeAttribute('data-src');});});});
+document.querySelectorAll('[data-zoom]').forEach(function(b){b.addEventListener('click',function(){var z=b.previousElementSibling, on=z.classList.toggle('big'); b.textContent=on?'Kecilkan gambar':'Perbesar gambar';});});
+
+/* galeri */
+var gal=$('gal');
+function galStep(d){var f=gal.querySelector('figure'); if(!f) return; gal.scrollBy({left:d*(f.getBoundingClientRect().width+12),behavior:reduce?'auto':'smooth'});}
+$('galp').addEventListener('click',function(){galStep(-1)}); $('galn').addEventListener('click',function(){galStep(1)});
+gal.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();galStep(1);} if(e.key==='ArrowLeft'){e.preventDefault();galStep(-1);}});
+
+/* daftar pilihan bernomor */
+function picker(box,card,items,onpick){
+  var btns=[];
+  items.forEach(function(it,i){var b=document.createElement('button'); b.type='button'; b.setAttribute('aria-pressed','false'); b.innerHTML='<b>'+it.n+'</b><span></span>'; b.lastChild.textContent=it.t; b.addEventListener('click',function(){sel(i,true)}); box.appendChild(b); btns.push(b);});
+  function sel(i,user){btns.forEach(function(b,j){b.setAttribute('aria-pressed',j===i?'true':'false')}); card.innerHTML='<h3></h3><p></p>'; card.firstChild.textContent=items[i].n+'. '+items[i].t; card.lastChild.textContent=items[i].h; if(onpick) onpick(i,user);}
+  return sel;
+}
+
+/* ---------- model 3D ---------- */
+var PARTS=[
+ {n:1,t:'Ramp door buritan',p:[-17.7,0,7.4],v:[-62,14,105],rb:1,h:'Pintu sekaligus jembatan kendaraan, 5,0 m × 6,3 m, beban rencana kendaraan 20 t. Diturunkan dua wire rope sampai miring 5,74°, lalu toe flap terbuka di ujungnya.'},
+ {n:2,t:'Geladak kendaraan',p:[20,0,5.7],v:[8,9,100],cut:62,h:'Tinggi bebas 3 m, untuk mobil. Dilindungi sistem semprot air (drencher), deteksi kebakaran, dan insulasi A-60.'},
+ {n:3,t:'Geladak penumpang',p:[9,0,9.5],v:[20,20,95],cut:62,h:'249 kursi penumpang di atas geladak kendaraan. Tangga di kedua sisi menuju muster station di boat deck.'},
+ {n:4,t:'Anjungan',p:[32,0,13.6],v:[58,20,95],h:'Ruang kemudi dengan pandangan bebas ke haluan. Dilengkapi radar, AIS, ECDIS, gyro compass, echo sounder, speed log, BNWAS, dan VDR.'},
+ {n:5,t:'Sekoci dan rakit penolong',p:[-2.3,-4.5,13.4],v:[-25,26,90],h:'2 sekoci × 45 orang dan 12 rakit penolong × 25 orang, total 390 tempat untuk 284 orang di kapal. Ada 1 fast rescue boat 6 m.'},
+ {n:6,t:'Ruang mesin',p:[1.6,0,2.6],v:[-12,4,95],cut:62,h:'Mesin induk Yanmar 6EY26W 1.620 kW (IMO Tier II). Pemadam tetap CO₂ 7 tabung × 45 kg, oily water separator 15 ppm, dan instalasi pengolahan air balas.'},
+ {n:7,t:'Ramp door haluan',p:[43.2,0,7.0],v:[70,14,105],rh:1,h:'Ramp kedua di haluan, juga diturunkan dua wire rope. Kendaraan bisa dimuat dari kedua ujung kapal.'}
+];
+var v3={ready:false,pins:[]};
+var selPart=picker($('v3pick'),$('v3card'),PARTS,function(i,user){ if(v3.ready&&user) v3.go(i); v3.pins.forEach(function(p,j){p.setAttribute('aria-pressed',j===i?'true':'false')}); });
+selPart(0,false);
+var FILES={"c": {"luar": "model/luar_c.json", "mobil": "model/mobil_c.json", "interior": "model/interior_c.json", "total": 4011994}, "q": {"luar": "model/luar_q.json", "mobil": "model/mobil_q.json", "interior": null, "total": 7613787}};
+function loadScript(srcs,cb,err){var i=0;(function next(){ if(i>=srcs.length) return err(); var s=document.createElement('script'); s.src=srcs[i++]; s.onload=cb; s.onerror=function(){s.remove(); next();}; document.head.appendChild(s); })();}
+function fail(msg){ $('v3cover').style.display='flex'; $('v3go').hidden=true; $('v3note').textContent=msg||'Model 3D tidak bisa dimuat di perangkat ini. Daftar bagian kapal di bawah tetap bisa dibuka.'; $('v3c').hidden=true; $('v3poster').style.display='block'; $('v3prog').style.width='0'; }
+$('v3go').addEventListener('click',function(){
+  var cv=$('v3c'), gl=null; try{ gl=cv.getContext('webgl2')||cv.getContext('webgl'); }catch(e){}
+  if(!gl) return fail();
+  $('v3go').disabled=true; $('v3note').textContent='Memuat…'; $('v3prog').style.width='4%';
+  var C='https://cdn.jsdelivr.net/npm/three@0.128.0/';
+  loadScript(['https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',C+'build/three.min.js'],function(){
+    loadScript([C+'examples/js/controls/OrbitControls.js'],function(){
+      loadScript([C+'examples/js/loaders/GLTFLoader.js'],function(){
+        loadScript([C+'examples/js/libs/meshopt_decoder.js'],function(){
+          var D=window.MeshoptDecoder; if(!D||!D.supported){ start3d(null); return; }
+          D.ready.then(function(){start3d(D)},function(){start3d(null)});
+        },function(){start3d(null)});
+      },fail);
+    },fail);
+  },fail);
+});
+function start3d(DEC){
+  var THREE=window.THREE, box=$('v3'), cv=$('v3c'), set=DEC?FILES.c:FILES.q;
+  try{
+  var r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'});
+  r.setPixelRatio(Math.min(window.devicePixelRatio||1,1.75)); r.outputEncoding=THREE.sRGBEncoding; r.toneMapping=THREE.ACESFilmicToneMapping; r.toneMappingExposure=1.0; r.localClippingEnabled=true;
+  r.shadowMap.enabled=true; r.shadowMap.type=THREE.PCFSoftShadowMap;
+  }catch(e){ return fail(); }
+  var sc=new THREE.Scene(), cam=new THREE.PerspectiveCamera(32,1.33,2,900), T=new THREE.Vector3(0,7,0);
+  function skyGeo(R){var g=new THREE.SphereGeometry(R,32,16),c=[],p=g.attributes.position,top=new THREE.Color(0x6f9bd8),hor=new THREE.Color(0xf1e6d2),bot=new THREE.Color(0x1a3550),t=new THREE.Color();
+    for(var i=0;i<p.count;i++){var y=p.getY(i)/R; if(y>=0) t.copy(hor).lerp(top,Math.pow(y,0.55)); else t.copy(hor).lerp(bot,Math.min(1,-y*5)); c.push(t.r,t.g,t.b);}
+    g.setAttribute('color',new THREE.Float32BufferAttribute(c,3)); return g;}
+  (function(){var s2=new THREE.Scene(); s2.add(new THREE.Mesh(skyGeo(100),new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide})));
+    var sun=new THREE.Mesh(new THREE.SphereGeometry(9,16,8),new THREE.MeshBasicMaterial({color:0xfff6e0})); sun.position.set(55,60,35); s2.add(sun);
+    var pm=new THREE.PMREMGenerator(r); sc.environment=pm.fromScene(s2,0.04).texture; pm.dispose();})();
+  var sky=new THREE.Mesh(skyGeo(600),new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide,fog:false,depthWrite:false})); sc.add(sky);
+  sc.add(new THREE.HemisphereLight(0xdfe9ff,0x26323f,0.25));
+  var sun=new THREE.DirectionalLight(0xfff1dc,1.35); sun.position.set(60,80,40); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048);
+  var scam=sun.shadow.camera; scam.left=-48; scam.right=48; scam.top=34; scam.bottom=-34; scam.near=20; scam.far=260; sun.shadow.bias=-0.0004; sun.shadow.normalBias=0.04; sc.add(sun);
+  var sea=new THREE.Mesh(new THREE.CircleGeometry(520,72),new THREE.MeshStandardMaterial({color:0x1b4a73,roughness:0.5,metalness:0,transparent:true,opacity:0.93,envMapIntensity:0.55}));
+  sea.rotation.x=-Math.PI/2; sea.position.y=3.35; sea.receiveShadow=true; sc.add(sea);
+  var grp=new THREE.Group(); grp.position.set(-13.5,0,0); sc.add(grp);
+  var plane=new THREE.Plane(new THREE.Vector3(0,0,-1),8);
+  var ctl=new THREE.OrbitControls(cam,cv); ctl.target.copy(T); ctl.enablePan=false; ctl.enableDamping=true; ctl.dampingFactor=0.08; ctl.minDistance=28; ctl.maxDistance=230; ctl.rotateSpeed=0.6; ctl.zoomSpeed=0.8;
+  var st={laut:true,ukuran:false,putar:!reduce,rb:0,rh:0,cut:0};
+  ctl.autoRotate=st.putar; ctl.autoRotateSpeed=0.6;
+  function fitR(R){return R*0.72*Math.min(1.45,Math.max(1,1.5/cam.aspect));}
+  function place(az,el,R){var a=az*Math.PI/180,e=el*Math.PI/180; cam.position.set(T.x+R*Math.cos(e)*Math.sin(a),T.y+R*Math.sin(e),T.z+R*Math.cos(e)*Math.cos(a)); cam.lookAt(T);}
+  var anim=null, tw=[];
+  function stopAuto(){ $('v3hint').hidden=true; if(st.putar){st.putar=false; ctl.autoRotate=false; tgSet('putar',false);} }
+  ctl.addEventListener('start',function(){anim=null; stopAuto(); $('v3hint').hidden=true;});
+  /* tampilan: laut, langit, kabut */
+  function applyLaut(){var on=st.laut&&st.cut<=3; sea.visible=on; sky.visible=on; sc.fog=on?new THREE.Fog(0xd8dde3,260,560):null; ctl.maxPolarAngle=on?Math.PI*0.485:Math.PI*0.62;}
+  /* ramp + toe flap + wire rope */
+  var ROPES=[['ramp_b',[-17.7934,10.1648,-3.58],[-0.12,4.9159,-2.95]],['ramp_b',[-17.7934,10.1648,3.58],[-0.12,4.9159,2.95]],['ramp_h',[43.1222,9.973,-3.58],[0.12,4.6441,-2.95]],['ramp_h',[43.1222,9.973,3.58],[0.12,4.6441,2.95]]];
+  var ropeMat=new THREE.MeshStandardMaterial({color:0x2a2d33,metalness:0.6,roughness:0.4}), ropes=[], N={};
+  var up=new THREE.Vector3(0,1,0), vA=new THREE.Vector3(), vB=new THREE.Vector3();
+  function rampLabel(v){return v<0.02?'tertutup':(v>0.98?'terbuka, menapak':'turun '+Math.round(v*100)+'%');}
+  function setRamp(k,v){st[k]=v; var b=k==='rb', f=Math.min(1,Math.max(0,(v-0.7)/0.3));
+    var rn=N[b?'ramp_b':'ramp_h'], fn=N[b?'flap_b':'flap_h']; if(rn) rn.rotation.z=v*(b?1.67098:-1.65806); if(fn) fn.rotation.z=f*(b?-Math.PI:Math.PI);
+    $(k).value=Math.round(v*100); $(k+'v').textContent=rampLabel(v); grp.updateMatrixWorld(true);
+    ropes.forEach(function(o){ if(o.k!==k) return; vA.copy(o.lug); o.ramp.localToWorld(vA); grp.worldToLocal(vA); vB.copy(vA).sub(o.s); var len=vB.length(); o.m.position.copy(o.s).addScaledVector(vB,0.5); o.m.scale.set(1,Math.max(len,0.01),1); o.m.quaternion.setFromUnitVectors(up,vB.normalize()); });}
+  function tweenRamp(k,to){tw=tw.filter(function(t){return t.k!==k}); tw.push({k:k,from:st[k],to:to,t0:performance.now(),d:reduce?1:2600});}
+  ['rb','rh'].forEach(function(k){$(k).addEventListener('input',function(){tw=tw.filter(function(t){return t.k!==k}); stopAuto(); setRamp(k,this.value/100);});});
+  /* potong lambung */
+  var interior=null;
+  function setCut(v){st.cut=v; plane.constant=8-v*0.13; $('v3cut').value=v; $('v3cutv').textContent=v<3?'utuh':(v>58&&v<66?'tengah kapal':'terpotong'); if(interior) interior.visible=v>3; applyLaut();}
+  $('v3cut').addEventListener('input',function(){stopAuto(); setCut(+this.value);});
+  /* garis ukuran */
+  var dim=new THREE.Group(); dim.visible=false; sc.add(dim); var dlabels=[];
+  function buildDims(bx){var mat=new THREE.LineBasicMaterial({color:0xF7BC42,depthTest:false,transparent:true}), zs=bx.max.z+2.4, xb=bx.max.x+3;
+    function seg(a,b){var g=new THREE.BufferGeometry().setFromPoints([a,b]); var l=new THREE.Line(g,mat); l.renderOrder=20; dim.add(l);}
+    function dline(a,b,tick,label,at){seg(a,b); [a,b].forEach(function(p){seg(p.clone().sub(tick),p.clone().add(tick));}); var el=document.createElement('span'); el.className='dl'; el.textContent=label; box.appendChild(el); dlabels.push({el:el,p:at||a.clone().add(b).multiplyScalar(0.5)});}
+    var V=THREE.Vector3;
+    var xs=bx.min.x-2.5;
+    dline(new V(bx.min.x,0,zs),new V(bx.max.x,0,zs),new V(0,0.9,0),'LOA 63,31 m',new V((bx.min.x+bx.max.x)/2,-1.6,zs));
+    dline(new V(xb,4.54,-6.265),new V(xb,4.54,6.265),new V(0.9,0,0),'B 12,53 m',new V(xb,6.4,0));
+    dline(new V(xb,0,0),new V(xb,4.54,0),new V(0,0,0.9),'H 4,54 m',new V(xb,2.2,0));
+    dline(new V(xs,0,0),new V(xs,3.35,0),new V(0,0,0.9),'T 3,35 m',new V(xs,1.7,0));}
+  /* sakelar */
+  function tgSet(k,on){var b=document.querySelector('#v3tg [data-t="'+k+'"]'); if(b) b.setAttribute('aria-pressed',on?'true':'false');}
+  document.querySelectorAll('#v3tg button').forEach(function(b){b.addEventListener('click',function(){var k=b.dataset.t; st[k]=!st[k]; tgSet(k,st[k]);
+    if(k==='laut') applyLaut(); if(k==='ukuran'){dim.visible=st[k]; if(st[k]){stopAuto(); var s0=new THREE.Spherical().setFromVector3(cam.position.clone().sub(T)), a0=35*Math.PI/180, da=a0-s0.theta; while(da>Math.PI) da-=2*Math.PI; while(da<-Math.PI) da+=2*Math.PI; anim={t0:performance.now()-(reduce?900:0),s:s0,da:da,de:(90-18)*Math.PI/180-s0.phi,dR:fitR(135)-s0.radius};}} if(k==='putar'){ctl.autoRotate=st[k]; anim=null;}});});
+  $('v3reset').addEventListener('click',function(){var s=new THREE.Spherical().setFromVector3(cam.position.clone().sub(T)); var a=35*Math.PI/180,e=(90-16)*Math.PI/180,R=fitR(100),da=a-s.theta; while(da>Math.PI) da-=2*Math.PI; while(da<-Math.PI) da+=2*Math.PI; anim={t0:performance.now()-(reduce?900:0),s:s,da:da,de:e-s.phi,dR:R-s.radius}; setCut(0);});
+  var fsOn=false; $('v3fs').addEventListener('click',function(){fsOn=!fsOn; $('v3box').classList.toggle('fs',fsOn); $('v3fs').setAttribute('aria-label',fsOn?'Tutup layar penuh':'Layar penuh'); setTimeout(size,30);});
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&fsOn) $('v3fs').click(); });
+  v3.go=function(i){var P=PARTS[i]; stopAuto(); var s=new THREE.Spherical().setFromVector3(cam.position.clone().sub(T));
+    var a=P.v[0]*Math.PI/180, e=(90-P.v[1])*Math.PI/180, R=fitR(P.v[2]); var da=a-s.theta; while(da>Math.PI) da-=2*Math.PI; while(da<-Math.PI) da+=2*Math.PI;
+    anim={t0:performance.now()-(reduce?900:0),s:s,da:da,de:e-s.phi,dR:R-s.radius}; setCut(P.cut!=null?Math.max(st.cut,P.cut):0);
+    if(P.rb) tweenRamp('rb',1); if(P.rh) tweenRamp('rh',1);};
+  /* penanda bernomor */
+  PARTS.forEach(function(P,i){var b=document.createElement('button'); b.type='button'; b.className='pin'; b.innerHTML='<span>'+P.n+'</span>'; b.setAttribute('aria-label',P.t); b.setAttribute('aria-pressed',i===0?'true':'false'); b.addEventListener('click',function(){selPart(i,true)}); box.appendChild(b); v3.pins.push(b); P.w=new THREE.Vector3(P.p[0]-13.5,P.p[2],-P.p[1]);});
+  var vv=new THREE.Vector3(), shown=[];
+  function overlay(){var w=box.clientWidth,h=box.clientHeight; shown.length=0;
+    var order=v3.pins.map(function(_,i){return i}).sort(function(a,b){return (v3.pins[b].getAttribute('aria-pressed')==='true')-(v3.pins[a].getAttribute('aria-pressed')==='true')});
+    order.forEach(function(i){var P=PARTS[i], b=v3.pins[i]; vv.copy(P.w).project(cam); var x=(vv.x+1)/2*w, y=(1-vv.y)/2*h;
+      var ok=!(vv.z>1||Math.abs(vv.x)>0.94||Math.abs(vv.y)>0.92)&&shown.every(function(q){return Math.hypot(q[0]-x,q[1]-y)>36});
+      if(!ok){b.style.display='none';return;} shown.push([x,y]); b.style.display='grid'; b.style.left=x+'px'; b.style.top=y+'px';});
+    dlabels.forEach(function(d){ if(!dim.visible){d.el.style.display='none';return;} vv.copy(d.p).project(cam); if(vv.z>1){d.el.style.display='none';return;} d.el.style.display='block'; d.el.style.left=((vv.x+1)/2*w)+'px'; d.el.style.top=((1-vv.y)/2*h)+'px';});}
+  function size(){var w=box.clientWidth,h=box.clientHeight; if(!w||!h) return; r.setSize(w,h,false); cam.aspect=w/h; cam.updateProjectionMatrix();}
+  size(); if(window.ResizeObserver) new ResizeObserver(size).observe(box); else window.addEventListener('resize',size);
+  place(35,16,fitR(100)); applyLaut();
+  function loop(now){requestAnimationFrame(loop); var rc=box.getBoundingClientRect(); if(rc.bottom<0||rc.top>(window.innerHeight||800)) return;
+    if(anim){var k=Math.min(1,(now-anim.t0)/800), q=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2; var s=new THREE.Spherical(anim.s.radius+anim.dR*q,anim.s.phi+anim.de*q,anim.s.theta+anim.da*q); cam.position.setFromSpherical(s).add(T); cam.lookAt(T); if(k>=1) anim=null;}
+    tw=tw.filter(function(t){var k=Math.min(1,(now-t.t0)/t.d), q=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2; setRamp(t.k,t.from+(t.to-t.from)*q); return k<1;});
+    ctl.update(); r.render(sc,cam); overlay();}
+  /* bahan: sisi belakang dinding lebih gelap agar potongan tidak tampak tembus pandang */
+  function prep(root,cast){root.traverse(function(o){ if(!o.isMesh) return; o.castShadow=cast; o.receiveShadow=true; var m=o.material; if(m.userData.ok) return; m.userData.ok=true;
+    m.side=THREE.DoubleSide; m.clippingPlanes=[plane]; m.clipShadows=true;
+    m.onBeforeCompile=function(sh){sh.fragmentShader=sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n  if(!gl_FrontFacing) diffuseColor.rgb*=0.42;');};});}
+  var L=new THREE.GLTFLoader(); if(DEC) L.setMeshoptDecoder(DEC);
+  var got={}, total=set.total;
+  function prog(url,e){got[url]=e.loaded||0; var t=0; for(var k in got) t+=got[k]; var p=Math.min(98,4+94*t/total); $('v3prog').style.width=p+'%'; if(!v3.ready) $('v3note').textContent='Memuat… '+Math.round(p)+'%';}
+  function add(url,cast,done){L.load(url,function(g){prep(g.scene,cast); grp.add(g.scene); done&&done(g.scene);},function(e){prog(url,e);},function(){done&&done(null);});}
+  add(set.luar,true,function(s){ if(!s) return fail();
+    ['ramp_b','flap_b','ramp_h','flap_h'].forEach(function(n){N[n]=s.getObjectByName(n);});
+    var cyl=new THREE.CylinderGeometry(0.055,0.055,1,8);
+    ROPES.forEach(function(x){var m=new THREE.Mesh(cyl,ropeMat); m.castShadow=true; grp.add(m); ropes.push({k:x[0]==='ramp_b'?'rb':'rh',ramp:N[x[0]],s:new THREE.Vector3().fromArray(x[1]),lug:new THREE.Vector3().fromArray(x[2]),m:m});});
+    grp.updateMatrixWorld(true); buildDims(new THREE.Box3().setFromObject(s)); setRamp('rb',0); setRamp('rh',0);
+    cv.hidden=false; $('v3poster').style.display='none'; $('v3cover').style.display='none'; $('v3hint').hidden=false; $('v3tools').hidden=false;
+    ['rb','rh','v3cut'].forEach(function(id){$(id).disabled=false;}); document.querySelectorAll('#v3tg button').forEach(function(b){b.disabled=false;});
+    v3.ready=true; requestAnimationFrame(loop);
+    add(set.mobil,true,function(){ $('v3prog').style.width=set.interior?'99%':'100%'; if(!set.interior) setTimeout(function(){$('v3prog').style.opacity='0'},400); });
+    if(set.interior) add(set.interior,false,function(s2){interior=s2; if(s2) s2.visible=st.cut>3; $('v3prog').style.width='100%'; setTimeout(function(){$('v3prog').style.opacity='0'},400);});
+  });
+}
+
+/* ---------- potongan geladak ---------- */
+var DECK=[
+ {n:1,t:'Anjungan (navigation deck)',x:21.5,y:34.8,h:'Ruang kemudi di geladak teratas. Perlengkapan navigasi: radar, AIS, ECDIS, gyro compass, echo sounder, speed log, BNWAS, dan VDR.'},
+ {n:2,t:'Geladak penumpang',x:37.5,y:51.2,h:'249 kursi penumpang. Jalur penyelamatan lewat tangga di kedua sisi menuju muster station di boat deck (luas ≥ 100 m²).'},
+ {n:3,t:'Geladak kendaraan',x:33.5,y:66.2,h:'Tinggi bebas 3 m, untuk mobil. Kendaraan parkir menghadap haluan. Dilindungi drencher, deteksi kebakaran, dan insulasi A-60.'},
+ {n:4,t:'Ruang mesin',x:71.5,y:79.8,h:'Mesin induk Yanmar 6EY26W 1.620 kW di bawah geladak kendaraan, di atas alas ganda setinggi 0,92 m.'},
+ {n:5,t:'Sekoci penolong',x:78,y:33.3,h:'2 sekoci × 45 orang dengan davit, satu di tiap sisi, ditambah 12 rakit penolong × 25 orang.'}
+];
+var cutPins=[];
+var selDeck=picker($('cutpick'),$('cutcard'),DECK,function(i){cutPins.forEach(function(p,j){p.setAttribute('aria-pressed',j===i?'true':'false')});});
+DECK.forEach(function(D,i){var b=document.createElement('button'); b.type='button'; b.className='pin'; b.innerHTML='<span>'+D.n+'</span>'; b.setAttribute('aria-label',D.t); b.style.left=D.x+'%'; b.style.top=D.y+'%'; b.addEventListener('click',function(){selDeck(i,true)}); $('cut').appendChild(b); cutPins.push(b);});
+selDeck(0,false);
+
+/* ---------- pembanding gambar teknik ---------- */
+function cmp(){var v=+$('cmpr').value; $('cmptop').style.clipPath='inset(0 '+(100-v)+'% 0 0)'; $('cmpline').style.left=v+'%';}
+$('cmpr').addEventListener('input',cmp); cmp();
+
+/* ---------- penggeser ramp (gambar render) ---------- */
+var rampN=28, rampImgs=[], rampLoaded=false;
+function rampLoad(){ if(rampLoaded) return; rampLoaded=true; for(var i=0;i<rampN;i++){var im=new Image(); im.src='ramp/r'+(i<10?'0':'')+i+'.jpg'; rampImgs.push(im);} }
+if(window.IntersectionObserver) new IntersectionObserver(function(en,ob){ if(en[0].isIntersecting){rampLoad(); ob.disconnect();} },{rootMargin:'600px'}).observe($('rampimg')); else rampLoad();
+$('rampr').addEventListener('input',function(){rampLoad(); var v=+this.value; $('rampimg').src=rampImgs[v].src; $('rampv').textContent=v===0?'tertutup':(v>=rampN-2?'menapak di dermaga':'turun');});
+
+/* ---------- regulasi ---------- */
+var K=[{"no":1,"grp":"A. STABILITAS, LAMBUNG TIMBUL DAN TONASE","ins":"IS Code 2008","reg":"Part A 2.2","req":"Kriteria umum stabilitas utuh: GM ≥ 0,15 m; luas di bawah kurva GZ 0–30° ≥ 0,055, 0–40° ≥ 0,090, 30–40° ≥ 0,030 m.rad","val":"GM 2,00 m; luas 0–30° 0,515; 0–40° 0,781; 30–40° 0,310 m.rad (kondisi muat terkritis dari 7 kondisi)","st":"Memenuhi","ref":"Perhitungan stabilitas","ket":""},{"no":2,"grp":"A. STABILITAS, LAMBUNG TIMBUL DAN TONASE","ins":"IS Code 2008","reg":"Part A 2.3","req":"Kriteria cuaca: luas b ≥ luas a; sudut oleng akibat angin tetap ≤ 16° dan ≤ 80% sudut tepi dek","val":"Luas b 0,62 m.rad ≥ luas a 0,17 m.rad; θ0 = 2,1° (batas 8,5°)","st":"Memenuhi","ref":"Perhitungan stabilitas","ket":"Luas lateral angin dari profil Rencana Umum"},{"no":3,"grp":"A. STABILITAS, LAMBUNG TIMBUL DAN TONASE","ins":"IS Code 2008","reg":"Part A 3.1","req":"Kapal penumpang: sudut oleng akibat berkumpulnya penumpang dan akibat berbelok ≤ 10°","val":"Berkumpul 2,0°; berbelok 8,2°","st":"Memenuhi","ref":"Perhitungan stabilitas","ket":""},{"no":4,"grp":"A. STABILITAS, LAMBUNG TIMBUL DAN TONASE","ins":"SOLAS","reg":"II-1, Part B-1","req":"Stabilitas bocor kapal penumpang: indeks subdivisi A ≥ R","val":"Subdivisi kedap air berdasarkan kurva floodable length","st":"Memenuhi","ref":"Floodable length","ket":""},{"no":5,"grp":"A. STABILITAS, LAMBUNG TIMBUL DAN TONASE","ins":"ICLL 1966","reg":"Annex I, Reg. 28","req":"Lambung timbul musim panas minimum","val":"Lambung timbul aktual 1.184 mm ≥ 867 mm","st":"Memenuhi","ref":"Perhitungan lambung timbul","ket":""},{"no":6,"grp":"A. STABILITAS, LAMBUNG TIMBUL DAN TONASE","ins":"ICLL 1966","reg":"Annex I, Reg. 39","req":"Tinggi haluan minimum","val":"Ramp haluan kedap cuaca berfungsi sebagai penutup haluan","st":"Memenuhi","ref":"Rencana Umum","ket":""},{"no":7,"grp":"A. STABILITAS, LAMBUNG TIMBUL DAN TONASE","ins":"ITC 1969","reg":"Annex I","req":"Perhitungan tonase kotor dan bersih","val":"GT 780","st":"Memenuhi","ref":"Perhitungan tonase","ket":""},{"no":8,"grp":"B. KONSTRUKSI DAN PERMESINAN","ins":"SOLAS","reg":"II-1, Reg. 12","req":"Sekat tubrukan berjarak 0,05 Lf s.d. 0,05 Lf + 3 m dari FP","val":"Sekat di fr. 115,5; jarak 3,65 m (batas 3,04–6,04 m)","st":"Memenuhi","ref":"Rencana Umum","ket":""},{"no":9,"grp":"B. KONSTRUKSI DAN PERMESINAN","ins":"SOLAS","reg":"II-1, Reg. 9","req":"Tinggi alas ganda h = B/20, minimum 0,76 m","val":"Tinggi alas ganda 0,92 m","st":"Memenuhi","ref":"Rencana Umum; penampang tengah kapal","ket":""},{"no":10,"grp":"B. KONSTRUKSI DAN PERMESINAN","ins":"SOLAS","reg":"II-1, Reg. 13","req":"Bukaan dan pintu pada sekat kedap air","val":"Pintu kedap air pada sekat kedap","st":"Memenuhi","ref":"Rencana Umum; spesifikasi perlengkapan","ket":""},{"no":11,"grp":"B. KONSTRUKSI DAN PERMESINAN","ins":"SOLAS","reg":"II-1, Reg. 17-1 dan 23","req":"Kapal ro-ro penumpang: pintu haluan/buritan kedap cuaca, indikator posisi dan pemantauan di anjungan","val":"Ramp haluan dan buritan dengan pengunci hidrolik dan indikator di wheelhouse","st":"Memenuhi","ref":"Rencana Umum; spesifikasi perlengkapan","ket":""},{"no":12,"grp":"B. KONSTRUKSI DAN PERMESINAN","ins":"SOLAS","reg":"II-1, Reg. 29","req":"Mesin kemudi: 35° satu sisi ke 30° sisi lain ≤ 28 detik","val":"Waktu 12,2 detik","st":"Memenuhi","ref":"Perhitungan mesin kemudi","ket":""},{"no":13,"grp":"B. KONSTRUKSI DAN PERMESINAN","ins":"SOLAS","reg":"II-1, Reg. 42","req":"Sumber daya listrik darurat kapal penumpang","val":"Generator darurat 99 kWe ≥ beban darurat","st":"Memenuhi","ref":"Electric Load Balance","ket":""},{"no":14,"grp":"B. KONSTRUKSI DAN PERMESINAN","ins":"SOLAS","reg":"II-1, Reg. 35-1","req":"Sistem pompa bilga","val":"Pompa bilga dan diagram sistem","st":"Memenuhi","ref":"Spesifikasi perlengkapan","ket":""},{"no":15,"grp":"B. KONSTRUKSI DAN PERMESINAN","ins":"Rules BKI","reg":"Rules for Hull","req":"Konstruksi dan ukuran profil penampang tengah","val":"Bot. long. 130x75x12; deck long. 100x50x10; stringer 199x199","st":"Memenuhi","ref":"Penampang tengah kapal","ket":""},{"no":16,"grp":"C. PROTEKSI KEBAKARAN","ins":"SOLAS","reg":"II-2, Reg. 10","req":"Instalasi pemadam tetap ruang mesin","val":"Ruang CO2 tersedia; kebutuhan 308 kg (7 tabung x 45 kg)","st":"Memenuhi","ref":"Rencana Umum; perhitungan CO2","ket":""},{"no":17,"grp":"C. PROTEKSI KEBAKARAN","ins":"SOLAS","reg":"II-2, Reg. 10","req":"Alat pemadam api ringan","val":"Penempatan APAR di setiap dek","st":"Memenuhi","ref":"Spesifikasi perlengkapan","ket":""},{"no":18,"grp":"C. PROTEKSI KEBAKARAN","ins":"SOLAS","reg":"II-2, Reg. 7","req":"Sistem deteksi dan alarm kebakaran","val":"Detektor asap/panas di akomodasi dan ruang mesin","st":"Memenuhi","ref":"Spesifikasi perlengkapan","ket":""},{"no":19,"grp":"C. PROTEKSI KEBAKARAN","ins":"SOLAS","reg":"II-2, Reg. 9 dan 20","req":"Batas ruang ro-ro pada kapal > 36 penumpang berinsulasi kelas A-60","val":"Insulasi A-60 pada geladak dan sekat batas dek kendaraan","st":"Memenuhi","ref":"Spesifikasi perlengkapan","ket":""},{"no":20,"grp":"C. PROTEKSI KEBAKARAN","ins":"SOLAS","reg":"II-2, Reg. 20","req":"Dek kendaraan: instalasi semprot air tetap dan deteksi kebakaran","val":"Sistem drencher seluruh dek kendaraan","st":"Memenuhi","ref":"Spesifikasi perlengkapan","ket":""},{"no":21,"grp":"C. PROTEKSI KEBAKARAN","ins":"SOLAS","reg":"II-2, Reg. 13","req":"Jalur penyelamatan diri dan analisis evakuasi kapal ro-ro penumpang","val":"Tangga di kedua sisi dari main deck menuju muster station di boat deck","st":"Memenuhi","ref":"Rencana Umum","ket":""},{"no":22,"grp":"D. ALAT KESELAMATAN","ins":"SOLAS","reg":"III, Reg. 21","req":"Sekoci penolong ≥ 30% jumlah orang ditambah rakit penolong untuk sisanya","val":"2 sekoci penolong 45 orang dengan davit dan rakit penolong 12 x 25 orang (total 390 orang)","st":"Memenuhi","ref":"Rencana Umum","ket":""},{"no":23,"grp":"D. ALAT KESELAMATAN","ins":"SOLAS","reg":"III, Reg. 21 dan 26","req":"Sekoci penyelamat di tiap sisi; kapal ro-ro penumpang dilengkapi fast rescue boat","val":"Sekoci penolong P/S merangkap sekoci penyelamat; 1 fast rescue boat 6 m dengan davit","st":"Memenuhi","ref":"Rencana Umum","ket":""},{"no":24,"grp":"D. ALAT KESELAMATAN","ins":"SOLAS","reg":"III, Reg. 26","req":"Rakit penolong kapal ro-ro penumpang dilayani MES atau davit","val":"Rakit penolong 12 x 25 orang dilayani davit peluncur","st":"Memenuhi","ref":"Spesifikasi perlengkapan","ket":""},{"no":25,"grp":"D. ALAT KESELAMATAN","ins":"SOLAS","reg":"III, Reg. 7 dan 22","req":"Pelampung penolong dan baju penolong (termasuk ukuran anak dan bayi)","val":"12 pelampung penolong (6 dengan lampu); baju penolong 284 dewasa, 25 anak, 7 bayi","st":"Memenuhi","ref":"Rencana Umum; spesifikasi perlengkapan","ket":""},{"no":26,"grp":"D. ALAT KESELAMATAN","ins":"SOLAS","reg":"III, Reg. 25","req":"Tempat berkumpul (muster station)","val":"Muster station di boat deck, luas ≥ 100 m² (0,35 m²/orang)","st":"Memenuhi","ref":"Rencana Umum","ket":""},{"no":27,"grp":"E. RADIO, NAVIGASI DAN LAMPU NAVIGASI","ins":"SOLAS","reg":"IV","req":"Perangkat GMDSS sesuai area laut A1","val":"VHF-DSC, NAVTEX, EPIRB, 2 SART, 3 VHF portabel","st":"Memenuhi","ref":"Spesifikasi perlengkapan","ket":""},{"no":28,"grp":"E. RADIO, NAVIGASI DAN LAMPU NAVIGASI","ins":"SOLAS","reg":"V, Reg. 19","req":"Perlengkapan navigasi (GT 780)","val":"Radar, AIS, ECDIS, gyro compass, echo sounder, speed log, BNWAS","st":"Memenuhi","ref":"Spesifikasi perlengkapan","ket":""},{"no":29,"grp":"E. RADIO, NAVIGASI DAN LAMPU NAVIGASI","ins":"SOLAS","reg":"V, Reg. 20","req":"Voyage Data Recorder kapal penumpang","val":"VDR di wheelhouse","st":"Memenuhi","ref":"Spesifikasi perlengkapan","ket":""},{"no":30,"grp":"E. RADIO, NAVIGASI DAN LAMPU NAVIGASI","ins":"SOLAS","reg":"V, Reg. 22","req":"Visibilitas anjungan (kapal ≥ 55 m)","val":"Wheelhouse di navigation deck dengan pandangan bebas ke haluan","st":"Memenuhi","ref":"Rencana Umum","ket":""},{"no":31,"grp":"E. RADIO, NAVIGASI DAN LAMPU NAVIGASI","ins":"COLREG 1972","reg":"Rule 23, Annex I","req":"Dua lampu tiang (L ≥ 50 m): jarak horizontal ≥ L/2, lampu belakang ≥ 4,5 m lebih tinggi","val":"Lampu tiang depan pada foremast di haluan; lampu tiang belakang ≥ L/2 di belakangnya dan 4,5 m lebih tinggi","st":"Memenuhi","ref":"Rencana Umum","ket":""},{"no":32,"grp":"E. RADIO, NAVIGASI DAN LAMPU NAVIGASI","ins":"COLREG 1972","reg":"Rule 21","req":"Lampu lambung (merah/hijau) dan lampu buritan","val":"Lampu lambung P/S dan lampu buritan tersedia","st":"Memenuhi","ref":"Rencana Umum","ket":""},{"no":33,"grp":"E. RADIO, NAVIGASI DAN LAMPU NAVIGASI","ins":"COLREG 1972","reg":"Rule 30","req":"Lampu jangkar depan dan belakang (L ≥ 50 m)","val":"Lampu jangkar depan pada foremast dan lampu jangkar belakang di buritan","st":"Memenuhi","ref":"Rencana Umum","ket":""},{"no":34,"grp":"E. RADIO, NAVIGASI DAN LAMPU NAVIGASI","ins":"COLREG 1972","reg":"Rule 33, Annex III","req":"Perlengkapan isyarat bunyi","val":"Suling dan genta","st":"Memenuhi","ref":"Spesifikasi perlengkapan","ket":""},{"no":35,"grp":"F. PENCEGAHAN PENCEMARAN","ins":"MARPOL","reg":"Annex I, Reg. 14","req":"Oily water separator 15 ppm (GT ≥ 400)","val":"OWS 15 ppm di ruang mesin","st":"Memenuhi","ref":"Spesifikasi perlengkapan","ket":""},{"no":36,"grp":"F. PENCEGAHAN PENCEMARAN","ins":"MARPOL","reg":"Annex I, Reg. 12","req":"Tangki sludge","val":"Sludge tank tersedia","st":"Memenuhi","ref":"Rencana Umum","ket":""},{"no":37,"grp":"F. PENCEGAHAN PENCEMARAN","ins":"MARPOL","reg":"Annex I, Reg. 12A","req":"Perlindungan tangki bahan bakar (kapasitas total ≥ 600 m³)","val":"Kapasitas tangki bahan bakar < 600 m³","st":"Tidak Berlaku","ref":"Rencana Umum","ket":""},{"no":38,"grp":"F. PENCEGAHAN PENCEMARAN","ins":"MARPOL","reg":"Annex IV","req":"Penampungan atau pengolahan limbah kotoran","val":"Sewage tank tersedia","st":"Memenuhi","ref":"Rencana Umum","ket":""},{"no":39,"grp":"F. PENCEGAHAN PENCEMARAN","ins":"MARPOL","reg":"Annex V","req":"Penampungan sampah, plakat dan garbage management plan","val":"Tempat sampah terpilah, plakat dan garbage management plan","st":"Memenuhi","ref":"Spesifikasi perlengkapan","ket":""},{"no":40,"grp":"F. PENCEGAHAN PENCEMARAN","ins":"MARPOL","reg":"Annex VI, Reg. 13","req":"Emisi NOx mesin > 130 kW","val":"Yanmar 6EY26W 1.620 kW, IMO Tier II","st":"Memenuhi","ref":"Katalog mesin","ket":""},{"no":41,"grp":"F. PENCEGAHAN PENCEMARAN","ins":"MARPOL","reg":"Annex VI, Reg. 14","req":"Kadar sulfur bahan bakar ≤ 0,50%","val":"Bahan bakar distilat dengan kadar sulfur ≤ 0,50%","st":"Memenuhi","ref":"Spesifikasi perlengkapan","ket":""},{"no":42,"grp":"F. PENCEGAHAN PENCEMARAN","ins":"MARPOL","reg":"Annex VI, Ch. 4","req":"Energy Efficiency Design Index","val":"Kapal pelayaran domestik (MEPC.1/Circ.863)","st":"Tidak Berlaku","ref":"—","ket":""},{"no":43,"grp":"F. PENCEGAHAN PENCEMARAN","ins":"MARPOL","reg":"Annex VI, Reg. 28","req":"Carbon Intensity Indicator","val":"GT 780 < 5.000","st":"Tidak Berlaku","ref":"—","ket":""},{"no":44,"grp":"F. PENCEGAHAN PENCEMARAN","ins":"BWM 2004","reg":"Reg. D-2","req":"Instalasi pengolahan air balas","val":"BWTS di ruang mesin (air balas 125,2 m³)","st":"Memenuhi","ref":"Spesifikasi perlengkapan","ket":""},{"no":45,"grp":"F. PENCEGAHAN PENCEMARAN","ins":"AFS 2001","reg":"Annex 1","req":"Cat anti-fouling bebas TBT","val":"Cat anti-fouling bebas TBT","st":"Memenuhi","ref":"Spesifikasi perlengkapan","ket":""},{"no":46,"grp":"G. LAIN-LAIN","ins":"ISM / ISPS","reg":"SOLAS IX dan XI-2","req":"Sistem manajemen keselamatan dan keamanan","val":"Aspek operasional","st":"Tidak Berlaku","ref":"—","ket":""},{"no":47,"grp":"G. LAIN-LAIN","ins":"MLC 2006","reg":"Title 3","req":"Akomodasi awak kapal","val":"Ruang awak di main deck dan navigation deck","st":"Memenuhi","ref":"Rencana Umum","ket":""}];
+var GN={A:'Stabilitas, lambung timbul, tonase',B:'Konstruksi dan permesinan',C:'Proteksi kebakaran',D:'Alat keselamatan',E:'Radio, navigasi, lampu navigasi',F:'Pencegahan pencemaran',G:'Lain-lain'};
+var gs={}, ok=0, na=0; K.forEach(function(r){var g=r.grp.charAt(0); gs[g]=gs[g]||{ok:0,n:0}; gs[g].n++; if(r.st==='Memenuhi'){gs[g].ok++; ok++;} else na++;});
+$('regok').textContent=ok; $('regna').textContent=na; $('trustok').textContent=ok; $('trustna').textContent=na;
+Object.keys(gs).sort().forEach(function(g){var d=document.createElement('div'); d.innerHTML='<span></span><em></em><i><u></u></i>'; d.children[0].textContent=GN[g]; var x=gs[g].n-gs[g].ok; d.children[1].textContent=gs[g].ok+' memenuhi'+(x?' · '+x+' tidak berlaku':''); d.querySelector('u').style.width=(gs[g].ok/gs[g].n*100)+'%'; $('reggrp').appendChild(d);});
+var regG='', fb=[];
+function chip(label,g){var b=document.createElement('button'); b.type='button'; b.textContent=label; b.setAttribute('aria-pressed',g===regG?'true':'false'); b.addEventListener('click',function(){regG=g; fb.forEach(function(x){x.b.setAttribute('aria-pressed',x.g===regG?'true':'false')}); draw();}); $('regf').appendChild(b); fb.push({b:b,g:g});}
+chip('Semua',''); Object.keys(gs).sort().forEach(function(g){chip(GN[g],g)});
+function draw(){var q=$('regq').value.trim().toLowerCase(), box=$('reglist'), n=0; box.textContent='';
+  K.forEach(function(r){ if(regG&&r.grp.charAt(0)!==regG) return; if(q&&(r.ins+' '+r.reg+' '+r.req+' '+r.val+' '+r.ket).toLowerCase().indexOf(q)<0) return; n++;
+    var d=document.createElement('div'); d.className='item'; d.innerHTML='<div class="h"><span></span><span class="st"></span></div><p class="q"></p><p class="v"></p>';
+    d.querySelector('.h span').textContent=r.no+' · '+r.ins+' '+r.reg; var s=d.querySelector('.st'); s.textContent=r.st; if(r.st!=='Memenuhi') s.classList.add('na');
+    d.querySelector('.q').textContent=r.req; d.querySelector('.v').textContent=r.val; box.appendChild(d); });
+  $('regn').textContent=n+' butir ditampilkan';}
+$('regq').addEventListener('input',draw);
+$('regdet').addEventListener('toggle',function(){ if(this.open&&!$('reglist').firstChild) draw(); });
+})();
+</script>
+</body>
+</html>
