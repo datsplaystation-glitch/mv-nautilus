@@ -80,7 +80,7 @@ section[id]{scroll-margin-top:72px}
 .menu a{font:500 clamp(36px,9vw,48px)/1.3 var(--serif);text-decoration:none}
 .menu a:hover{color:var(--gold2)}
 .menu .x{position:absolute;top:14px;right:16px;min-height:44px;min-width:44px;background:none;border:0;cursor:pointer;font:500 12px var(--sans);letter-spacing:.24em;text-transform:uppercase}
-@media (max-width:960px){.links{display:none}.menu-btn{display:block}}
+@media (max-width:1180px){.links{display:none}.menu-btn{display:block}}
 
 /* hero */
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
@@ -342,7 +342,44 @@ footer{border-top:1px solid var(--line2);padding:64px 0 56px}
 .foot img{height:42px;width:auto}
 .foot p{color:var(--mute);font-size:13px;letter-spacing:.04em}
 .foot div{display:flex;gap:28px;flex-wrap:wrap}
+.foot .fmeta{display:block}
+.foot .fmeta p+p{margin-top:6px;color:var(--soft)}
+@media (max-width:960px){.kbtn2{display:none}}
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:90;padding:12px 20px;background:var(--ink);color:var(--bg);font:500 13px var(--sans);display:none}
+
+/* hak cipta */
+.hc-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:80px;align-items:center}
+.hc-dl{margin:40px 0 0;border-top:1px solid var(--line);max-width:660px}
+.hc-dl div{display:grid;grid-template-columns:190px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line2)}
+.hc-dl dt{font:500 10.5px/1.8 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.hc-dl dd{margin:0;font-size:15.5px;color:var(--ink)}
+.hc-dl dd.no{font:500 30px/1.05 var(--serif);color:var(--gold2);letter-spacing:.02em}
+.hc-note{color:var(--mute);font-size:14px;margin-top:22px;max-width:62ch}
+.hc-act{display:flex;flex-wrap:wrap;gap:4px 36px;margin-top:26px}
+.cert{position:relative;display:block;width:100%;max-width:460px;margin:0 0 0 auto;background:none;border:0;padding:0;cursor:zoom-in;transform:rotate(1.4deg);transition:transform .9s var(--ease)}
+.cert:hover{transform:rotate(0) translateY(-8px)}
+.cert img{width:100%;border:1px solid rgba(227,203,152,.45);box-shadow:0 34px 90px rgba(0,0,0,.6),0 0 0 12px rgba(201,169,110,.05)}
+.cert span{position:absolute;left:50%;bottom:-20px;transform:translateX(-50%);padding:9px 18px;background:var(--bg);border:1px solid var(--line);font:500 10.5px var(--sans);letter-spacing:.22em;text-transform:uppercase;white-space:nowrap}
+.seal{display:inline-flex;align-items:center;gap:10px;min-height:40px;margin-top:26px;padding:0 14px 0 11px;border:1px solid var(--line);background:rgba(7,13,24,.45);font:500 10.5px var(--sans);letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:var(--gold2);transition:border-color .3s}
+.seal:hover{border-color:var(--gold)}
+.seal svg{width:18px;height:18px;flex:none}
+@media (max-width:900px){.hc-grid{grid-template-columns:1fr;gap:64px}.cert{margin:0 auto;max-width:340px}.hc-dl div{grid-template-columns:1fr;gap:2px}}
+/* mode presentasi (layar booth) */
+.navr{display:flex;align-items:center;gap:30px}
+.kbtn{display:inline-flex;align-items:center;gap:9px;min-height:40px;padding:0 15px;border:1px solid var(--line);background:none;cursor:pointer;font:500 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold2);transition:border-color .3s,background .3s}
+.kbtn:hover{border-color:var(--gold);background:rgba(201,169,110,.08)}
+.kbtn svg{width:12px;height:12px;fill:currentColor}
+html.kiosk{scroll-behavior:auto}
+body.kiosk .nav{opacity:0;pointer-events:none}
+body.kiosk.idle,body.kiosk.idle *{cursor:none!important}
+.kq{position:fixed;right:28px;bottom:28px;z-index:56;display:none;align-items:center;gap:18px;padding:14px 22px 14px 14px;background:rgba(7,13,24,.84);border:1px solid var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+body.kiosk .kq{display:flex}
+.kq svg{width:104px;height:104px;display:block}
+.kq b{display:block;font:500 22px/1.2 var(--serif)}
+.kq span{display:block;margin-top:8px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.kov{position:fixed;inset:0;z-index:57;background:var(--bg);opacity:0;pointer-events:none;transition:opacity .8s var(--ease)}
+.kov.on{opacity:1}
+@media (max-width:960px){.kbtn,.kq{display:none!important}}
 
 /* gerak masuk */
 .js .rv{opacity:0;transform:translateY(30px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
@@ -373,14 +410,17 @@ html:not(.js) .media,html:not(.js) .shade{display:none}
 
 <header class="nav" id="nav">
   <a class="brand" href="#top" aria-label="Kembali ke atas"><img src="img/logo.png" alt="Universitas Indonesia, Departemen Teknik Mesin" width="900" height="341"></a>
-  <nav class="links" aria-label="Navigasi utama">
-    <a href="#perjalanan">Perjalanan</a><a href="#jelajah">Model 3D</a><a href="#teknik">Gambar teknik</a><a href="#galeri">Galeri</a><a href="#data">Data</a><a href="#video">Film</a>
-  </nav>
+  <div class="navr">
+    <nav class="links" aria-label="Navigasi utama">
+      <a href="#perjalanan">Perjalanan</a><a href="#jelajah">Model 3D</a><a href="#teknik">Gambar teknik</a><a href="#hakcipta">Hak cipta</a><a href="#galeri">Galeri</a><a href="#data">Data</a><a href="#video">Film</a>
+    </nav>
+    <button class="kbtn" id="kbtn" type="button" title="Web berjalan sendiri untuk layar pameran. Sentuh layar untuk berhenti."><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6L10.5 6z"/></svg>Presentasi</button>
+  </div>
   <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
 </header>
 <div class="menu" id="menu" hidden>
   <button class="x" id="menuX" type="button">Tutup</button>
-  <a href="#perjalanan">Perjalanan</a><a href="#jelajah">Model 3D</a><a href="#teknik">Gambar teknik</a><a href="#galeri">Galeri</a><a href="#data">Data</a><a href="#video">Film</a><a href="#tim">Tim</a>
+  <a href="#perjalanan">Perjalanan</a><a href="#jelajah">Model 3D</a><a href="#teknik">Gambar teknik</a><a href="#galeri">Galeri</a><a href="#hakcipta">Hak cipta</a><a href="#data">Data</a><a href="#video">Film</a><a href="#tim">Tim</a>
 </div>
 
 <main>
@@ -398,6 +438,7 @@ html:not(.js) .media,html:not(.js) .shade{display:none}
       <div><b>780<small>GT</small></b><span>Tonase kotor</span></div>
     </div>
     <div class="hlinks"><a class="lnk" href="#perjalanan">Mulai menjelajah</a><a class="lnk" href="#video">Tonton film 1:53</a></div>
+    <a class="seal" href="#hakcipta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9.5" r="6"/><path d="M9 14.8 7.6 22l4.4-2.4 4.4 2.4-1.4-7.2"/><path d="m9.4 9.6 1.8 1.8 3.5-3.6"/></svg>Hak cipta tercatat DJKI · No. 001675485</a>
   </div>
   <a class="cue" href="#keunggulan" aria-label="Gulir ke bawah"><span>Gulir</span><i></i></a>
 </section>
@@ -513,6 +554,29 @@ html:not(.js) .media,html:not(.js) .shade{display:none}
       <div class="badges"><span>SOLAS 1974</span><span>IS Code 2008</span><span>ICLL 1966</span><span>MARPOL 73/78</span><span>COLREG 1972</span><span>Rules BKI</span></div>
       <a class="lnk" href="#data-regulasi" id="toReg">Lihat pemeriksaan lengkap</a>
     </div>
+  </div>
+</section>
+
+<section class="pad" id="hakcipta" style="padding-bottom:clamp(64px,8vw,120px)">
+  <div class="wrap hc-grid">
+    <div>
+      <p class="kicker rv">Hak cipta tercatat</p>
+      <h2 class="h2 rv">Desain ini tercatat sebagai ciptaan.</h2>
+      <p class="lead rv">Desain MV Nautilus dicatat oleh Direktorat Jenderal Kekayaan Intelektual, Kementerian Hukum Republik Indonesia, berdasarkan Undang-Undang Nomor 28 Tahun 2014 tentang Hak Cipta.</p>
+      <dl class="hc-dl rv">
+        <div><dt>Nomor pencatatan</dt><dd class="no">001675485</dd></div>
+        <div><dt>Judul ciptaan</dt><dd>Desain Kapal Ferry Ro-Ro Penumpang MV Nautilus untuk Lintasan Ketapang–Gilimanuk</dd></div>
+        <div><dt>Jenis ciptaan</dt><dd>Kompilasi Ciptaan / Data</dd></div>
+        <div><dt>Pemegang hak cipta</dt><dd>Universitas Indonesia</dd></div>
+        <div><dt>Pencipta</dt><dd>Achmad Riadi, Ananda Wiraditya, dkk. (7 orang)</dd></div>
+        <div><dt>Nomor permohonan</dt><dd>EC002026255458 · 2 Desember 2026</dd></div>
+        <div><dt>Diumumkan pertama</dt><dd>1 Desember 2026, Kota Depok</dd></div>
+        <div><dt>Masa pelindungan</dt><dd>50 tahun sejak pertama kali diumumkan</dd></div>
+      </dl>
+      <p class="hc-note rv">Yang dicatat: 8 lembar gambar (ukuran utama, rencana garis, kurva hidrostatik, kurva Bonjean, kurva GZ, penampang tengah, rencana umum, render 3D) dan tabel pemenuhan 47 kriteria IMO dan BKI.</p>
+      <div class="hc-act rv"><a class="lnk" href="https://pdki-indonesia.dgip.go.id/search?keyword=EC002026255458&amp;type=copyright" target="_blank" rel="noopener">Lihat di PDKI</a><a class="lnk" href="https://hakcipta.dgip.go.id/legal/c/MDAxNjc3NjIx" target="_blank" rel="noopener">Cek keaslian sertifikat</a></div>
+    </div>
+    <div class="rv"><button class="cert" type="button" id="certBtn" data-src="img/2026-12-04-sertifikat-hak-cipta.jpg" data-t="Surat Pencatatan Ciptaan"><img src="img/2026-12-04-sertifikat-hak-cipta-kecil.jpg" alt="Surat Pencatatan Ciptaan MV Nautilus dari DJKI Kementerian Hukum, nomor pencatatan 001675485" width="620" height="876" loading="lazy"><span>Lihat sertifikat</span></button></div>
   </div>
 </section>
 
@@ -695,8 +759,8 @@ html:not(.js) .media,html:not(.js) .shade{display:none}
 <footer>
   <div class="wrap foot">
     <img src="img/logo.png" alt="Universitas Indonesia, Departemen Teknik Mesin" width="900" height="341" loading="lazy">
-    <p>MV Nautilus · Kelompok 7 · Tugas Merancang Kapal 2026</p>
-    <div><button class="lnk" type="button" id="copylink">Salin tautan</button><a class="lnk" href="#top">Kembali ke atas</a></div>
+    <div class="fmeta"><p>MV Nautilus · Kelompok 7 · Tugas Merancang Kapal 2026</p><p>© 2026 Universitas Indonesia · Hak cipta tercatat DJKI No. 001675485</p></div>
+    <div><button class="lnk" type="button" id="copylink">Bagikan</button><button class="lnk kbtn2" type="button" id="kbtn2">Mode presentasi</button><a class="lnk" href="#top">Kembali ke atas</a></div>
   </div>
 </footer>
 
@@ -705,6 +769,8 @@ html:not(.js) .media,html:not(.js) .shade{display:none}
   <div class="lbx-sc" id="lbxSc"><img id="lbxImg" alt=""></div>
 </div>
 <div class="toast" id="toast" role="status"></div>
+<div class="kq" aria-hidden="true"><svg viewBox="-3 -3 43 43"><rect x="-3" y="-3" width="43" height="43" fill="#fff"/><path fill="#0A1B33" d="M0 0h7v1h-7zM8 0h1v1h-1zM13 0h11v1h-11zM25 0h2v1h-2zM30 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h2v1h-2zM14 1h1v1h-1zM17 1h1v1h-1zM21 1h1v1h-1zM23 1h3v1h-3zM28 1h1v1h-1zM30 1h1v1h-1zM36 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM12 2h2v1h-2zM16 2h1v1h-1zM18 2h1v1h-1zM20 2h4v1h-4zM28 2h1v1h-1zM30 2h1v1h-1zM32 2h3v1h-3zM36 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM12 3h1v1h-1zM15 3h2v1h-2zM19 3h1v1h-1zM21 3h1v1h-1zM23 3h6v1h-6zM30 3h1v1h-1zM32 3h3v1h-3zM36 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM15 4h2v1h-2zM19 4h2v1h-2zM22 4h2v1h-2zM25 4h1v1h-1zM30 4h1v1h-1zM32 4h3v1h-3zM36 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h2v1h-2zM13 5h2v1h-2zM16 5h1v1h-1zM18 5h1v1h-1zM20 5h1v1h-1zM25 5h2v1h-2zM28 5h1v1h-1zM30 5h1v1h-1zM36 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM30 6h7v1h-7zM11 7h2v1h-2zM18 7h2v1h-2zM22 7h2v1h-2zM26 7h3v1h-3zM1 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM20 8h1v1h-1zM22 8h3v1h-3zM29 8h1v1h-1zM35 8h2v1h-2zM0 9h1v1h-1zM4 9h1v1h-1zM7 9h3v1h-3zM11 9h3v1h-3zM15 9h1v1h-1zM17 9h1v1h-1zM19 9h3v1h-3zM23 9h1v1h-1zM25 9h4v1h-4zM31 9h2v1h-2zM34 9h1v1h-1zM0 10h1v1h-1zM3 10h1v1h-1zM5 10h3v1h-3zM11 10h1v1h-1zM13 10h3v1h-3zM21 10h2v1h-2zM24 10h5v1h-5zM30 10h2v1h-2zM36 10h1v1h-1zM0 11h4v1h-4zM9 11h1v1h-1zM12 11h5v1h-5zM22 11h1v1h-1zM26 11h2v1h-2zM30 11h1v1h-1zM32 11h2v1h-2zM36 11h1v1h-1zM1 12h4v1h-4zM6 12h5v1h-5zM15 12h3v1h-3zM19 12h1v1h-1zM27 12h2v1h-2zM30 12h1v1h-1zM35 12h1v1h-1zM0 13h1v1h-1zM2 13h3v1h-3zM8 13h1v1h-1zM10 13h5v1h-5zM16 13h1v1h-1zM18 13h2v1h-2zM22 13h2v1h-2zM25 13h1v1h-1zM27 13h3v1h-3zM31 13h1v1h-1zM34 13h2v1h-2zM0 14h2v1h-2zM3 14h1v1h-1zM6 14h3v1h-3zM10 14h1v1h-1zM12 14h1v1h-1zM14 14h3v1h-3zM18 14h1v1h-1zM20 14h2v1h-2zM24 14h5v1h-5zM30 14h2v1h-2zM33 14h1v1h-1zM35 14h2v1h-2zM0 15h1v1h-1zM2 15h2v1h-2zM5 15h1v1h-1zM8 15h5v1h-5zM17 15h1v1h-1zM26 15h1v1h-1zM29 15h2v1h-2zM33 15h4v1h-4zM0 16h1v1h-1zM5 16h2v1h-2zM9 16h1v1h-1zM13 16h2v1h-2zM16 16h3v1h-3zM20 16h2v1h-2zM25 16h1v1h-1zM27 16h1v1h-1zM29 16h2v1h-2zM32 16h1v1h-1zM34 16h1v1h-1zM36 16h1v1h-1zM0 17h2v1h-2zM3 17h3v1h-3zM8 17h1v1h-1zM11 17h2v1h-2zM14 17h3v1h-3zM22 17h1v1h-1zM24 17h2v1h-2zM27 17h3v1h-3zM31 17h1v1h-1zM34 17h1v1h-1zM3 18h1v1h-1zM6 18h3v1h-3zM17 18h1v1h-1zM19 18h5v1h-5zM27 18h1v1h-1zM30 18h3v1h-3zM34 18h1v1h-1zM36 18h1v1h-1zM2 19h3v1h-3zM7 19h1v1h-1zM11 19h3v1h-3zM15 19h1v1h-1zM18 19h1v1h-1zM20 19h1v1h-1zM24 19h1v1h-1zM30 19h2v1h-2zM33 19h1v1h-1zM35 19h2v1h-2zM0 20h10v1h-10zM13 20h1v1h-1zM16 20h1v1h-1zM18 20h1v1h-1zM22 20h1v1h-1zM24 20h3v1h-3zM29 20h4v1h-4zM34 20h3v1h-3zM0 21h2v1h-2zM4 21h1v1h-1zM8 21h1v1h-1zM11 21h1v1h-1zM13 21h1v1h-1zM16 21h1v1h-1zM19 21h1v1h-1zM22 21h3v1h-3zM26 21h3v1h-3zM31 21h3v1h-3zM2 22h3v1h-3zM6 22h5v1h-5zM12 22h1v1h-1zM15 22h1v1h-1zM17 22h3v1h-3zM21 22h2v1h-2zM27 22h1v1h-1zM29 22h1v1h-1zM33 22h4v1h-4zM2 23h4v1h-4zM11 23h3v1h-3zM15 23h1v1h-1zM23 23h1v1h-1zM27 23h1v1h-1zM30 23h2v1h-2zM33 23h1v1h-1zM1 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM9 24h1v1h-1zM11 24h1v1h-1zM13 24h2v1h-2zM16 24h1v1h-1zM24 24h3v1h-3zM30 24h2v1h-2zM33 24h1v1h-1zM0 25h2v1h-2zM3 25h1v1h-1zM5 25h1v1h-1zM8 25h1v1h-1zM10 25h2v1h-2zM14 25h5v1h-5zM20 25h1v1h-1zM23 25h1v1h-1zM27 25h3v1h-3zM31 25h1v1h-1zM33 25h1v1h-1zM0 26h1v1h-1zM3 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM12 26h1v1h-1zM15 26h2v1h-2zM19 26h2v1h-2zM22 26h1v1h-1zM26 26h3v1h-3zM30 26h1v1h-1zM35 26h2v1h-2zM0 27h1v1h-1zM2 27h1v1h-1zM5 27h1v1h-1zM7 27h2v1h-2zM10 27h1v1h-1zM12 27h1v1h-1zM14 27h1v1h-1zM17 27h1v1h-1zM20 27h1v1h-1zM22 27h2v1h-2zM26 27h1v1h-1zM29 27h1v1h-1zM31 27h5v1h-5zM0 28h1v1h-1zM2 28h1v1h-1zM4 28h1v1h-1zM6 28h2v1h-2zM9 28h1v1h-1zM11 28h1v1h-1zM15 28h2v1h-2zM18 28h3v1h-3zM25 28h8v1h-8zM34 28h1v1h-1zM36 28h1v1h-1zM8 29h2v1h-2zM12 29h2v1h-2zM15 29h3v1h-3zM19 29h3v1h-3zM23 29h1v1h-1zM25 29h1v1h-1zM27 29h2v1h-2zM32 29h2v1h-2zM0 30h7v1h-7zM8 30h2v1h-2zM12 30h2v1h-2zM17 30h1v1h-1zM20 30h1v1h-1zM23 30h1v1h-1zM25 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h3v1h-3zM36 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM9 31h6v1h-6zM17 31h1v1h-1zM21 31h1v1h-1zM24 31h1v1h-1zM26 31h3v1h-3zM32 31h2v1h-2zM36 31h1v1h-1zM0 32h1v1h-1zM2 32h3v1h-3zM6 32h1v1h-1zM9 32h2v1h-2zM13 32h3v1h-3zM18 32h1v1h-1zM20 32h3v1h-3zM24 32h9v1h-9zM34 32h2v1h-2zM0 33h1v1h-1zM2 33h3v1h-3zM6 33h1v1h-1zM9 33h1v1h-1zM11 33h1v1h-1zM14 33h3v1h-3zM18 33h1v1h-1zM20 33h3v1h-3zM25 33h2v1h-2zM28 33h1v1h-1zM30 33h1v1h-1zM34 33h2v1h-2zM0 34h1v1h-1zM2 34h3v1h-3zM6 34h1v1h-1zM9 34h6v1h-6zM16 34h1v1h-1zM18 34h1v1h-1zM20 34h5v1h-5zM27 34h3v1h-3zM31 34h1v1h-1zM34 34h1v1h-1zM36 34h1v1h-1zM0 35h1v1h-1zM6 35h1v1h-1zM8 35h1v1h-1zM10 35h6v1h-6zM17 35h2v1h-2zM22 35h2v1h-2zM26 35h1v1h-1zM28 35h6v1h-6zM36 35h1v1h-1zM0 36h7v1h-7zM10 36h3v1h-3zM15 36h2v1h-2zM18 36h3v1h-3zM24 36h1v1h-1zM28 36h3v1h-3zM32 36h1v1h-1zM36 36h1v1h-1z"/></svg><div><b>Pindai untuk menjelajah<br>di HP Anda</b><span>Sentuh layar untuk mengambil alih</span></div></div>
+<div class="kov" id="kov"></div>
 
 <script>
 (function(){
@@ -742,11 +808,13 @@ document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!menu.hidd
 var navLinks=qa('.links a');
 if(window.IntersectionObserver){
   var nio=new IntersectionObserver(function(en){en.forEach(function(e){ if(!e.isIntersecting) return; navLinks.forEach(function(a){a.setAttribute('aria-current',a.getAttribute('href')==='#'+e.target.id?'true':'false')}); });},{rootMargin:'-45% 0px -50% 0px'});
-  ['perjalanan','jelajah','teknik','galeri','data','video','keunggulan','standar','tim','top'].forEach(function(id){var s=$(id); if(s) nio.observe(s);});
+  ['perjalanan','jelajah','teknik','hakcipta','galeri','data','video','keunggulan','standar','tim','top'].forEach(function(id){var s=$(id); if(s) nio.observe(s);});
   var rio=new IntersectionObserver(function(en){en.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); rio.unobserve(e.target);} });},{rootMargin:'0px 0px -8% 0px'});
   qa('.rv').forEach(function(el){rio.observe(el)});
 } else qa('.rv').forEach(function(el){el.classList.add('in')});
-$('copylink').addEventListener('click',function(){var u=location.href.split('#')[0]; try{navigator.clipboard.writeText(u).then(function(){toast('Tautan disalin')},function(){toast(u)});}catch(e){toast(u);}});
+$('copylink').addEventListener('click',function(){ var u=location.href.split(/[?#]/)[0];
+  if(navigator.share){ navigator.share({title:document.title,text:'MV Nautilus, ferry Ro-Ro Ketapang–Gilimanuk',url:u}).catch(function(){}); return; }
+  try{navigator.clipboard.writeText(u).then(function(){toast('Tautan disalin')},function(){toast(u)});}catch(e){toast(u);} });
 $('toReg').addEventListener('click',function(){ $('data-regulasi').open=true; });
 
 /* ---------- perjalanan kapal ---------- */
@@ -879,7 +947,7 @@ function build(DEC){
     var n=p.count, arr=new Float32Array(n*3); for(var j=0;j<n;j++){arr[j*3]=p.getX(j)*s; arr[j*3+1]=p.getY(j)*s; arr[j*3+2]=p.getZ(j)*s;}
     var g2=new THREE.BufferGeometry(); g2.setAttribute('position',new THREE.BufferAttribute(arr,3)); if(g.index) g2.setIndex(g.index);
     var ls=new THREE.LineSegments(new THREE.EdgesGeometry(g2,28),edgeMat); g2.dispose(); ls.visible=false; ls.renderOrder=3; o.add(ls); o.userData.edges=ls; }
-  function applyBP(){ var on=st.bp; meshes.forEach(function(o){ o.material=on?bpMat:o.userData.mat; o.castShadow=on?false:o.userData.cast; if(o.userData.edges) o.userData.edges.visible=on; }); ropes.forEach(function(o){o.m.visible=!on}); env(); }
+  function applyBP(){ var on=st.bp; meshes.forEach(function(o){ o.material=on?bpMat:o.userData.mat; o.castShadow=on?false:o.userData.cast; if(o.userData.back) o.userData.back.visible=!on; if(o.userData.edges) o.userData.edges.visible=on; }); ropes.forEach(function(o){o.m.visible=!on}); env(); }
   function setBP(on,cb){ st.bp=on; if(on&&!bpReady){ if(bpBusy) return; bpBusy=true; var i=0;
       (function step(){ var t0=performance.now(); while(i<meshes.length&&performance.now()-t0<22) mkEdges(meshes[i++]); if(i<meshes.length) setTimeout(step,0); else { bpReady=true; bpBusy=false; if(st.bp) applyBP(); cb&&cb(); } })();
       return; }
@@ -931,9 +999,19 @@ function build(DEC){
     if(Math.abs(cur.dim-g.dim)>0.003){ cur.dim+=(g.dim-cur.dim)*0.1; dimMat.opacity=cur.dim; dim.visible=cur.dim>0.02; }
     r.render(sc,cam); overlay(); }
   /* bahan model */
-  function prep(root,cast){ root.traverse(function(o){ if(!o.isMesh) return; o.castShadow=cast; o.receiveShadow=true; o.userData.mat=o.material; o.userData.cast=cast; meshes.push(o);
-    var m=o.material; if(m.userData.ok) return; m.userData.ok=true; m.side=THREE.DoubleSide; m.clippingPlanes=[plane]; m.clipShadows=true;
-    m.onBeforeCompile=function(sh){sh.fragmentShader=sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n  if(!gl_FrontFacing) diffuseColor.rgb*=0.42;');}; }); }
+  /* Anti-kedip: model punya banyak bidang kembar yang saling menimpa (sisi depan dan belakang di posisi sama).
+     Sisi depan digambar biasa, sisi belakang digambar terpisah dan sedikit didorong ke belakang, jadi tidak berebut.
+     Detail seperti jendela, garis biru, dan cat geladak didahulukan di atas cat dasar. */
+  var PRI={Kaca_Jendela_Kapal:4,Cat_4070E0:3,Cat_Putih_Marking:3,Cat_000080:2,Cat_0000D0:2,Cat_Kuning_Keselamatan:2,Cat_Geladak_AntiSlip:2,Logam_Stainless:1,Lambung:1};
+  function darken(sh){sh.fragmentShader=sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n  diffuseColor.rgb*=0.42;');}
+  function prep(root,cast){ var list=[]; root.traverse(function(o){ if(o.isMesh) list.push(o); });
+    list.forEach(function(o){ o.castShadow=cast; o.receiveShadow=true; o.userData.mat=o.material; o.userData.cast=cast; meshes.push(o);
+      var m=o.material;
+      if(!m.userData.ok){ m.userData.ok=true; m.side=THREE.FrontSide; m.shadowSide=THREE.DoubleSide; m.clippingPlanes=[plane]; m.clipShadows=true;
+        var pr=PRI[m.name]; if(pr){ m.polygonOffset=true; m.polygonOffsetFactor=-pr; m.polygonOffsetUnits=-2*pr; }
+        var b=m.clone(); b.side=THREE.BackSide; b.polygonOffset=true; b.polygonOffsetFactor=1; b.polygonOffsetUnits=2; b.clippingPlanes=[plane]; b.onBeforeCompile=darken;
+        m.userData.back=b; }
+      var bm=new THREE.Mesh(o.geometry,m.userData.back); bm.castShadow=false; bm.receiveShadow=true; o.add(bm); o.userData.back=bm; }); }
   var L=new THREE.GLTFLoader(); if(DEC) L.setMeshoptDecoder(DEC);
   var got={}, total=set.total;
   function prog(url,e){ got[url]=e.loaded||0; var t=0; for(var k in got) t+=got[k]; progUI(Math.min(98,4+94*t/total)); }
@@ -995,7 +1073,7 @@ if(window.IntersectionObserver&&!reduce){ var cio=new IntersectionObserver(funct
 /* ---------- lembar gambar (layar penuh) ---------- */
 var lbx=$('lbx'), lbxLast=null;
 function lbxSet(on){ lbx.hidden=!on; document.body.classList.toggle('lock',on); if(on) $('lbxX').focus(); else if(lbxLast) lbxLast.focus(); }
-qa('.sheet').forEach(function(b){b.addEventListener('click',function(){ lbxLast=b; lbx.classList.remove('big'); $('lbxZ').textContent='Perbesar'; $('lbxImg').src=b.dataset.src; $('lbxImg').alt=b.dataset.t; $('lbxT').textContent=b.dataset.t; lbxSet(true); });});
+qa('.sheet,#certBtn').forEach(function(b){b.addEventListener('click',function(){ lbxLast=b; lbx.classList.remove('big'); $('lbxZ').textContent='Perbesar'; $('lbxImg').src=b.dataset.src; $('lbxImg').alt=b.dataset.t; $('lbxT').textContent=b.dataset.t; lbxSet(true); });});
 $('lbxX').addEventListener('click',function(){lbxSet(false)});
 $('lbxZ').addEventListener('click',function(){ var on=lbx.classList.toggle('big'); this.textContent=on?'Kecilkan':'Perbesar'; });
 document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!lbx.hidden) lbxSet(false); });
@@ -1006,6 +1084,53 @@ function galStep(d){ var f=figs[0]; gal.scrollBy({left:d*(f.getBoundingClientRec
 $('galp').addEventListener('click',function(){galStep(-1)}); $('galn').addEventListener('click',function(){galStep(1)});
 gal.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'){e.preventDefault();galStep(1);} if(e.key==='ArrowLeft'){e.preventDefault();galStep(-1);} });
 gal.addEventListener('scroll',function(){ var c=gal.getBoundingClientRect().left+gal.clientWidth/2, best=0, bd=1e9; figs.forEach(function(f,i){var r=f.getBoundingClientRect(), d=Math.abs(r.left+r.width/2-c); if(d<bd){bd=d;best=i;}}); $('galct').textContent=pad2(best+1)+' / '+pad2(figs.length); },{passive:true});
+
+/* ---------- mode presentasi: web berjalan sendiri di layar pameran ---------- */
+var KQ=/[?&]pameran/.test(location.search), kOn=false, kRun=0, kIdle=null, kCur=null;
+function kScroll(to,dur){ var id=kRun; return new Promise(function(res){ var y0=window.scrollY, t0=performance.now();
+  (function f(now){ if(id!==kRun) return res(false); var k=clamp((now-t0)/dur,0,1); window.scrollTo(0,y0+(to-y0)*ease(k)); if(k<1) requestAnimationFrame(f); else res(true); })(t0); }); }
+function kWait(ms){ var id=kRun; return new Promise(function(res){ setTimeout(function(){ res(id===kRun); },ms); }); }
+function yOf(id){ return id==='top'?0:$(id).getBoundingClientRect().top+window.scrollY-72; }
+function yJ(c){ return jr.offsetTop+c*VH(); }
+function kGo(y,dur,hold){ return kScroll(y,dur).then(function(ok){ return ok&&kWait(hold); }); }
+function kCmp(a,b,dur){ var id=kRun; return new Promise(function(res){ var t0=performance.now(); (function f(now){ if(id!==kRun) return res(false); var k=clamp((now-t0)/dur,0,1); cmpSet(a+(b-a)*ease(k)); if(k<1) requestAnimationFrame(f); else res(true); })(t0); }); }
+var KS=[
+  function(){ return kGo(yOf('top'),1400,5500); },
+  function(){ return kGo(yOf('keunggulan'),1800,5500); },
+  function(){ return kGo(yJ(0.3),2000,6500); },
+  function(){ return kGo(yJ(1.04),1800,600).then(function(ok){ return ok&&kGo(yJ(1.56),4500,2600); }); },
+  function(){ return kGo(yJ(2.3),2000,6500); },
+  function(){ return kGo(yJ(3.3),2000,6500); },
+  function(){ return kGo(yJ(4.3),2000,6500); },
+  function(){ return kGo(yJ(5.3),2000,6500); },
+  function(){ return kGo(yOf('jelajah')+260,2000,400).then(function(ok){ if(!ok) return false; if(E.ready&&!isMob()){ E.xActive=true; arbitrate(); } return kWait(8000); }); },
+  function(){ return kGo(yOf('standar'),1800,5500); },
+  function(){ return kGo(yOf('hakcipta'),1800,7500); },
+  function(){ return kGo(yOf('teknik')+180,1800,1200).then(function(ok){ return ok&&kCmp(12,88,4800); }).then(function(ok){ return ok&&kWait(1500); }); },
+  function(){ gal.scrollTo({left:0}); return kGo(yOf('galeri'),1800,2600).then(function(ok){ if(!ok) return false; galStep(1); return kWait(3000); }).then(function(ok){ if(!ok) return false; galStep(1); return kWait(3000); }).then(function(ok){ if(!ok) return false; galStep(1); return kWait(3000); }); },
+  function(){ return kGo(yOf('data'),1800,5500); },
+  function(){ return kGo(yOf('tim'),1800,5500); }
+];
+function kTour(){ var id=kRun, i=0;
+  (function next(){ if(id!==kRun) return;
+    if(i>=KS.length){ i=0; $('kov').classList.add('on'); setTimeout(function(){ if(id!==kRun){ $('kov').classList.remove('on'); return; } window.scrollTo(0,0); setTimeout(function(){ $('kov').classList.remove('on'); next(); },700); },900); return; }
+    KS[i++]().then(function(ok){ if(ok!==false) next(); }); })(); }
+function kStart(fs){ if(kOn) return; kOn=true; kRun++; document.documentElement.classList.add('kiosk'); document.body.classList.add('kiosk'); menuSet(false);
+  if(fs&&document.documentElement.requestFullscreen&&!document.fullscreenElement){ var q=document.documentElement.requestFullscreen(); if(q&&q.catch) q.catch(function(){}); }
+  if(!isMob()) e3start(); kCursor(); kTour(); }
+function kStop(){ if(!kOn) return; kOn=false; kRun++; document.documentElement.classList.remove('kiosk'); document.body.classList.remove('kiosk','idle'); $('kov').classList.remove('on'); kArm(); }
+function kArm(){ clearTimeout(kIdle); if(KQ&&!kOn) kIdle=setTimeout(function(){ kStart(false); },45000); }
+function kCursor(){ document.body.classList.remove('idle'); clearTimeout(kCur); if(kOn) kCur=setTimeout(function(){ document.body.classList.add('idle'); },2500); }
+function kToggleFs(){ if(document.fullscreenElement){ if(document.exitFullscreen) document.exitFullscreen(); } else if(document.documentElement.requestFullscreen){ var q=document.documentElement.requestFullscreen(); if(q&&q.catch) q.catch(function(){}); } }
+$('kbtn').addEventListener('click',function(e){ e.stopPropagation(); kStart(true); });
+$('kbtn2').addEventListener('click',function(e){ e.stopPropagation(); kStart(true); });
+['wheel','touchstart','pointerdown','keydown'].forEach(function(n){ window.addEventListener(n,function(e){
+  var t=e.target, typing=t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA');
+  if(n==='keydown'&&!typing&&(e.key==='f'||e.key==='F')){ kToggleFs(); return; }
+  if(n==='pointerdown'&&t&&t.closest&&t.closest('#kbtn,#kbtn2')) return;
+  if(kOn) kStop(); else kArm(); },{passive:true,capture:true}); });
+window.addEventListener('mousemove',function(){ if(kOn) kCursor(); },{passive:true});
+afterPre.push(function(){ if(KQ&&!isMob()) setTimeout(function(){ kStart(false); },2500); });
 
 /* ---------- rincian: gambar dimuat saat dibuka ---------- */
 qa('details').forEach(function(d){d.addEventListener('toggle',function(){ if(d.open) qa('img[data-src]',d).forEach(function(i){i.src=i.dataset.src; i.removeAttribute('data-src');}); });});
