@@ -1,0 +1,16 @@
+{
+  "name": "MV Nautilus · Ferry Ro-Ro Ketapang–Gilimanuk",
+  "short_name": "MV Nautilus",
+  "description": "Jelajahi kapal 3D, gambar teknik, dan data desain MV Nautilus.",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070D18",
+  "theme_color": "#070D18",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
