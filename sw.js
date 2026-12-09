@@ -4,7 +4,7 @@
    - Gambar, font, model 3D: pakai salinan tersimpan, lalu diperbarui diam-diam di belakang.
    - Pustaka three.js dari CDN dan file video: disimpan sekali, tidak diunduh ulang.
    Kalau mengganti isi video, beri nama file baru (atau naikkan VERSI di bawah). */
-var VERSI = 'mvn-2026-12-06';
+var VERSI = 'mvn-2026-12-10';
 var INTI = [
   './index.html', './manifest.webmanifest',
   './fonts/cg-500.woff2', './fonts/cg-600.woff2', './fonts/cg-400i.woff2', './fonts/manrope.woff2',
